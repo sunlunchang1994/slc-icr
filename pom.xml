@@ -15,7 +15,6 @@
         <maven.compiler.target>${jvm.target}</maven.compiler.target>
         <javafx.maven.plugins.version>8.8.3</javafx.maven.plugins.version>
         <maven.version>3.8.0</maven.version>
-        <app.version>1.0-SNAPSHOT</app.version>
         <!--javaFx-->
         <openjfx.version>17.0.6</openjfx.version>
         <!--kotlin-->
@@ -179,7 +178,7 @@
         </dependency>
     </dependencies>
     <build>
-zhu        <resources>
+        <resources>
             <resource>
                 <directory>src/main/resources</directory>
             </resource>
@@ -217,7 +216,7 @@ zhu        <resources>
                 <executions>
                     <execution>
                         <id>compile</id>
-                        <phase>compile</phase>
+                        <phase>process-sources</phase>
                         <goals>
                             <goal>compile</goal>
                         </goals>
