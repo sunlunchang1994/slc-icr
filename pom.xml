@@ -15,6 +15,7 @@
         <maven.compiler.target>${jvm.target}</maven.compiler.target>
         <javafx.maven.plugins.version>8.8.3</javafx.maven.plugins.version>
         <maven.version>3.8.0</maven.version>
+        <app.version>1.0-SNAPSHOT</app.version>
         <!--javaFx-->
         <openjfx.version>17.0.6</openjfx.version>
         <!--kotlin-->
@@ -35,9 +36,10 @@
         <commons.long3.version>3.10</commons.long3.version>
         <!--hutool-->
         <hutool.all.version>5.7.22</hutool.all.version>
+        <!--切面-->
+        <cglib.version>3.2.7</cglib.version>
         <!--日志-->
         <logback.version>1.1.2</logback.version>
-
         <!--mvvm-->
         <mvvmfx.version>1.8.0</mvvmfx.version>
         <guice.version>5.1.0</guice.version>
@@ -178,6 +180,31 @@
     </dependencies>
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven.version}</version>
+                <executions>
+                    <execution>
+                        <id>compile</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>testCompile</id>
+                        <phase>test-compile</phase>
+                        <goals>
+                            <goal>testCompile</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <source>${jvm.target}</source>
+                    <target>${jvm.target}</target>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.jetbrains.kotlin</groupId>
                 <artifactId>kotlin-maven-plugin</artifactId>
