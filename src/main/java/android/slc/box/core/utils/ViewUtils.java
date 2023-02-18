@@ -1,0 +1,141 @@
+package android.slc.box.core.utils;
+
+import javafx.event.EventHandler;
+import javafx.scene.Node;
+import javafx.scene.input.MouseEvent;
+import javafx.stage.Window;
+
+import java.awt.*;
+
+public class ViewUtils {
+    private static double APP_WINDOW_MIN_WIDTH = 1138;
+    private static double App_WINDOW_MIN_HEIGHT = 640;
+
+    public static void setAppWindowMinWidth(double appWindowMinWidth) {
+        APP_WINDOW_MIN_WIDTH = appWindowMinWidth;
+    }
+
+    public static void setAppWindowMinHeight(double appWindowMinHeight) {
+        App_WINDOW_MIN_HEIGHT = appWindowMinHeight;
+    }
+
+    /**
+     * 获取app合适的最小宽度
+     *
+     * @return
+     */
+    public static double getAppWindowMinWidth() {
+        return Math.min(APP_WINDOW_MIN_WIDTH, getAppWindowMaxWidth());
+    }
+
+    /**
+     * 获取app合适的最大宽度
+     *
+     * @return
+     */
+    public static double getAppWindowMinHeight() {
+        return Math.min(App_WINDOW_MIN_HEIGHT, getAppWindowMaxHeight());
+    }
+
+    /**
+     * 获取app窗口最大宽度
+     *
+     * @return
+     */
+    public static double getAppWindowMaxWidth() {
+        GraphicsEnvironment graphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        //get maximum window bounds
+        Rectangle maximumWindowBounds = graphicsEnvironment.getMaximumWindowBounds();
+        return maximumWindowBounds.getWidth();
+    }
+
+    /**
+     * 获取app窗口最大高度
+     *
+     * @return
+     */
+    public static double getAppWindowMaxHeight() {
+        GraphicsEnvironment graphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        //get maximum window bounds
+        Rectangle maximumWindowBounds = graphicsEnvironment.getMaximumWindowBounds();
+        return maximumWindowBounds.getHeight();
+    }
+
+    /**
+     * 失去焦点
+     *
+     * @param node
+     */
+    public static void loseFocus(Node node) {
+        node.getParent().requestFocus();
+        node.focusedProperty().addListener((observable, oldValue, newValue) -> {
+            node.getParent().requestFocus();
+        });
+    }
+
+    /**
+     * 设置隐藏
+     *
+     * @param node
+     * @param gone
+     */
+    public static void setGone(Node node, boolean gone) {
+        node.setVisible(!gone);
+        node.setManaged(!gone);
+    }
+
+    public static DraggedWindow applyDragged(Node node) {
+        DraggedWindow draggedWindow = new DraggedWindow(node);
+        draggedWindow.applyDragged();
+        return draggedWindow;
+    }
+
+    public static class DraggedWindow {
+        private Node node;
+        private Window window;
+
+        private double x1;
+        private double y1;
+        private double x_stage;
+        private double y_stage;
+
+        public DraggedWindow(Node node) {
+            this.node = node;
+            this.window = node.getScene().getWindow();
+        }
+
+        private Window getWindow(){
+            if(window!=null){
+                return window;
+            }
+            window = node.getScene().getWindow();
+            return window;
+        }
+
+        public void applyDragged() {
+            node.setOnMouseDragged(new EventHandler<MouseEvent>() {
+                @Override
+                public void handle(MouseEvent event) {
+                    //计算
+                    getWindow().setX(x_stage + event.getScreenX() - x1);
+                    getWindow().setY(y_stage + event.getScreenY() - y1);
+                }
+            });
+            node.setOnMousePressed(new EventHandler<MouseEvent>() {
+                @Override
+                public void handle(MouseEvent event) {
+                    //按下鼠标后，记录当前鼠标的坐标
+                    x1 = event.getScreenX();
+                    y1 = event.getScreenY();
+                    x_stage = getWindow().getX();
+                    y_stage = getWindow().getY();
+                }
+            });
+        }
+
+        public void cancelApplyDragged() {
+            node.setOnMouseDragged(null);
+            node.setOnMousePressed(null);
+        }
+    }
+}
