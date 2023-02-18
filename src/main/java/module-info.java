@@ -39,6 +39,7 @@ module android.slc.box {
     exports android.slc.box.anchors.task.lock;
     exports android.slc.box.anchors.task.project;
     exports android.slc.box.anchors.util;
+    exports android.slc.box.anchors.compat;
     exports android.slc.box.guice;
     exports android.slc.box.guice.internal;
     exports android.slc.box.core.ui;
@@ -65,7 +66,6 @@ module android.slc.box {
     exports android.slc.box.mp.base.entity.i;
     exports android.slc.box.mp.picker.entity;
     exports android.slc.box.mp.picker.entity.i;
-    exports android.slc.box.anchors.compat;
 
     opens android.slc.box.core.ui;
     opens system;
