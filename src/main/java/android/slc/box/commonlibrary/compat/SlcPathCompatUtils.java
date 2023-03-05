@@ -107,7 +107,7 @@ public class SlcPathCompatUtils {
      * @param absolutePath
      * @return
      */
-    public static String getRelativePathByAppFile(String absolutePath) {
+    public static String appFile2RelativePath(String absolutePath) {
         return StringUtils.remove(absolutePath, getAppFilePath());
     }
 
@@ -117,7 +117,7 @@ public class SlcPathCompatUtils {
      * @param relativePath
      * @return
      */
-    public static String getAbsolutePathByAppFile(String relativePath) {
+    public static String relativePath2AppFile(String relativePath) {
         if (!StringUtils.startsWith(relativePath, File.separator)) {
             relativePath = File.separator + relativePath;
         }
@@ -129,7 +129,7 @@ public class SlcPathCompatUtils {
     }
 
     public static String path2Url(String filePath) {
-        return path2Url(new File(SlcPathCompatUtils.getAbsolutePathByAppFile(filePath)));
+        return path2Url(FileUtil.file(filePath));
     }
 
 }
