@@ -123,6 +123,13 @@ public abstract class BaseView<VM extends BaseViewModel, WL extends WindowLaunch
         ViewLife.finishWindow(requireWindow());
     }
 
+    @Override
+    public void finishView() {
+        if (getBoxContentPane().getParent() != null) {
+            ((Pane) getBoxContentPane().getParent()).getChildren().remove(getBoxContentPane());
+        }
+    }
+
     //ViewLifeWrap end
     protected ViewLifeHandle setViewLifeHandle() {
         ViewLifeHandle viewLifeHandle = new ViewLifeViewLifeHandleImpl();

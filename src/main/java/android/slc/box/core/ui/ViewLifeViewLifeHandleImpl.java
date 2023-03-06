@@ -39,6 +39,7 @@ public class ViewLifeViewLifeHandleImpl implements ViewLifeHandle, NotificationO
         this.vm.subscribe(BaseViewModel.EVENT_ON_VIEW_REMOVED, this);
         this.vm.subscribe(BaseViewModel.EVENT_ON_VIEW_DESTROY, this);
         this.vm.subscribe(BaseViewModel.EVENT_FINISH_WINDOW, this);
+        this.vm.subscribe(BaseViewModel.EVENT_FINISH_VIEW, this);
     }
 
     @Override
@@ -117,6 +118,13 @@ public class ViewLifeViewLifeHandleImpl implements ViewLifeHandle, NotificationO
     public void finish() {
         if (this.viewLife != null) {
             this.viewLife.finish();
+        }
+    }
+
+    @Override
+    public void finishView() {
+        if (this.viewLife != null) {
+            this.viewLife.finishView();
         }
     }
 

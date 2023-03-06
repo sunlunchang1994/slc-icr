@@ -26,6 +26,7 @@ public class BaseViewModel implements ViewModel, SceneLifecycle {
     public final static String EVENT_ON_VIEW_REMOVED = "onViewRemoved";
     public final static String EVENT_ON_VIEW_DESTROY = "onViewDestroy";
     public final static String EVENT_FINISH_WINDOW = "finishWindow";
+    public final static String EVENT_FINISH_VIEW = "finishView";
 
     /**
      * 直男的方式来销毁界面
@@ -170,5 +171,12 @@ public class BaseViewModel implements ViewModel, SceneLifecycle {
      */
     protected void finish() {
         publish(EVENT_FINISH_WINDOW);
+    }
+
+    /**
+     * 关闭视图
+     */
+    protected void finishView() {
+        publish(EVENT_FINISH_VIEW);
     }
 }

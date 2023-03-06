@@ -29,6 +29,7 @@ public interface ViewLife {
 
     void finish();
 
+    void finishView();
 
     static void finishWindow(Window window) {
         if (window != null) {
