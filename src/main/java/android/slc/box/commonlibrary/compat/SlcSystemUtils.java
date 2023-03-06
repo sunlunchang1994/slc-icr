@@ -38,10 +38,20 @@ public class SlcSystemUtils {
      * @return
      */
     public static boolean runJarMode() {
+        return runJarMode("system/run-jar-perception");
+    }
+
+    /**
+     * 是否运行在jar包中，而非开发工具中
+     *
+     * @param resPath
+     * @return
+     */
+    public static boolean runJarMode(String resPath) {
         try {
-            Resource resourceObj = ResourceUtil.getResourceObj("system/run-jar-perception");
+            Resource resourceObj = ResourceUtil.getResourceObj(resPath);
             return URLUtil.isJarURL(resourceObj.getUrl());
-        }catch (NoResourceException e){
+        } catch (NoResourceException e) {
             return false;
         }
     }
