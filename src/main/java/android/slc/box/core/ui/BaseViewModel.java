@@ -10,7 +10,9 @@ import com.trello.rxlifecycle3.LifecycleTransformer;
 import de.saxsys.mvvmfx.InjectScope;
 import de.saxsys.mvvmfx.SceneLifecycle;
 import de.saxsys.mvvmfx.ViewModel;
+import de.saxsys.mvvmfx.utils.notifications.NotificationObserver;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,6 +56,19 @@ public class BaseViewModel implements ViewModel, SceneLifecycle {
      */
     protected final List<VmBox> vmBoxList = new ArrayList<>();
 
+    private final NotificationObserver intentNotificationObserver = new NotificationObserver() {
+        @Override
+        public void receivedNotification(String key, Object... payload) {
+            onIntentScopeNotificationObserver(key, payload);
+        }
+    };
+
+    private final WeakReference<NotificationObserver> intentNotificationObserverWR = new WeakReference<>(intentNotificationObserver);
+
+    protected NotificationObserver getIntentNotificationObserver() {
+        return intentNotificationObserverWR.get();
+    }
+
     /**
      * 初始化，由框架自动调用
      */
@@ -76,6 +91,28 @@ public class BaseViewModel implements ViewModel, SceneLifecycle {
 
     public IntentScope getIntentScope() {
         return this.intentScope;
+    }
+
+    private void onIntentScopeNotificationObserver(String key, Object... payload) {
+        if (IntentScope.EVENT_VIEW_RESULT.equals(key)) {
+            onIntentResultView(payload);
+        } else if (IntentScope.EVENT_LIST_REFRESH.equals(key)) {
+            onIntentRefreshList(payload);
+        } else {
+            onIntentEvent(key, payload);
+        }
+    }
+
+    protected void onIntentResultView(Object... payload) {
+
+    }
+
+    protected void onIntentRefreshList(Object... payload) {
+
+    }
+
+    protected void onIntentEvent(String key, Object... payload) {
+
     }
 
     /**
