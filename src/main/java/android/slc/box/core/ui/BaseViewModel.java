@@ -65,8 +65,9 @@ public class BaseViewModel implements ViewModel, SceneLifecycle {
             if (observable instanceof ReadOnlyProperty) {
                 ReadOnlyProperty<?> readOnlyProperty = (ReadOnlyProperty<?>) observable;
                 onLoadIntentScopeChange(readOnlyProperty.getName(), newValue == null ? null : newValue.getData());
+            }else{
+                onLoadIntentScopeChange(null, newValue == null ? null : newValue.getData());
             }
-
         }
 
         @Override
