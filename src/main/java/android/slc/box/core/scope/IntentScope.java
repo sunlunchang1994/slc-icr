@@ -1,20 +1,26 @@
 package android.slc.box.core.scope;
 
+import android.slc.box.core.property.SimpleWrapObjectProperty;
+import android.slc.box.core.property.WrapDataChangeListener;
+import android.slc.box.core.ui.ProtectedScope;
 import android.slc.box.core.virtual_android.Bundle;
 import cn.hutool.core.util.SerializeUtil;
-import de.saxsys.mvvmfx.Scope;
-import de.saxsys.mvvmfx.utils.notifications.NotificationObserver;
+import javafx.beans.value.WeakChangeListener;
 
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 
 /**
  * 意图空间
  */
-public class IntentScope implements Scope {
+public class IntentScope implements ProtectedScope {
     public static String EVENT_LIST_REFRESH = "listRefresh";
     public static String EVENT_VIEW_RESULT = "viewResult";
     private List<String> stylesheets;
     private Bundle bundle;
+    private final Map<String, SimpleWrapObjectProperty<Object>> notificationHubs = new ConcurrentHashMap<>();
 
     public IntentScope() {
     }
@@ -43,34 +49,72 @@ public class IntentScope implements Scope {
         this.bundle = SerializeUtil.clone(bundle);
     }
 
-    public void notifyRefreshList(Object... payload) {
+    public void notifyRefreshList() {
+        notifyRefreshList(null);
+    }
+
+    public void notifyRefreshList(Object payload) {
         publish(EVENT_LIST_REFRESH, payload);
     }
 
-    public void subscribeRefreshList(NotificationObserver notificationObserver) {
-        subscribe(EVENT_LIST_REFRESH, notificationObserver);
+    public void subscribeRefreshList(WrapDataChangeListener<Object> dataChangeListener) {
+        subscribe(EVENT_LIST_REFRESH, dataChangeListener);
     }
 
-    public void unSubscribeRefreshList(NotificationObserver notificationObserver) {
-        unsubscribe(EVENT_LIST_REFRESH, notificationObserver);
+    public void unSubscribeRefreshList(WrapDataChangeListener<Object> dataChangeListener) {
+        unsubscribe(EVENT_LIST_REFRESH, dataChangeListener);
     }
 
-    public void notifyResultView(Object... payload) {
+    public void notifyResultView(Object payload) {
         publish(EVENT_VIEW_RESULT, payload);
     }
 
-    public void subscribeResultView(NotificationObserver notificationObserver) {
-        subscribe(EVENT_VIEW_RESULT, new NotificationObserver() {
+    public void subscribeResultView(WrapDataChangeListener<Object> dataChangeListener) {
+        subscribe(EVENT_VIEW_RESULT, dataChangeListener);
+    }
+
+
+    public void unSubscribeResultView(WrapDataChangeListener<Object> dataChangeListener) {
+        unsubscribe(EVENT_VIEW_RESULT, dataChangeListener);
+    }
+
+    @Override
+    public void publish(String messageName, Object payload) {
+        if (notificationHubs.containsKey(messageName)) {
+            SimpleWrapObjectProperty<Object> wrapObjectProperty = notificationHubs.get(messageName);
+            wrapObjectProperty.setValuePlus(payload);
+        }
+    }
+
+    @Override
+    public void subscribe(String messageName, WrapDataChangeListener<Object> dataChangeListener) {
+        notificationHubs.computeIfAbsent(messageName, key -> {
+            return new SimpleWrapObjectProperty<>(null, key);
+        }).addListener(dataChangeListener);
+    }
+
+    @Override
+    public void subscribeWeak(String messageName, WrapDataChangeListener<Object> dataChangeListener) {
+        notificationHubs.computeIfAbsent(messageName, key -> {
+            return new SimpleWrapObjectProperty<>(null, key);
+        }).addListener(new WeakChangeListener<>(dataChangeListener));
+    }
+
+    @Override
+    public void unsubscribe(String messageName, WrapDataChangeListener<Object> dataChangeListener) {
+        notificationHubs.computeIfAbsent(messageName, key -> {
+            return new SimpleWrapObjectProperty<>(null, key);
+        }).removeListener(dataChangeListener);
+    }
+
+    @Override
+    public void unsubscribe(WrapDataChangeListener<Object> dataChangeListener) {
+        notificationHubs.values().forEach(new Consumer<SimpleWrapObjectProperty<Object>>() {
             @Override
-            public void receivedNotification(String key, Object... payload) {
-                notificationObserver.receivedNotification(key, payload);
-                //暂时不解绑
-                //unsubscribe(this);
+            public void accept(SimpleWrapObjectProperty<Object> objectSimpleWrapObjectProperty) {
+                objectSimpleWrapObjectProperty.removeListener(dataChangeListener);
             }
         });
     }
 
-    public static <T> T getResultByView(Object... payload) {
-        return (T) payload[0];
-    }
 }

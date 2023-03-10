@@ -111,6 +111,7 @@ public class ViewLifeViewLifeHandleImpl implements ViewLifeHandle, NotificationO
         this.vm.unsubscribe(BaseViewModel.EVENT_ON_VIEW_REMOVED, this);
         this.vm.unsubscribe(BaseViewModel.EVENT_ON_VIEW_DESTROY, this);
         this.vm.unsubscribe(BaseViewModel.EVENT_FINISH_WINDOW, this);
+        this.vm.unsubscribe(BaseViewModel.EVENT_FINISH_VIEW, this);
         this.vm = null;
     }
 

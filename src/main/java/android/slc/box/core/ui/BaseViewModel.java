@@ -1,5 +1,7 @@
 package android.slc.box.core.ui;
 
+import android.slc.box.commonlibrary.compat.ValueWrap;
+import android.slc.box.core.property.WrapDataChangeListener;
 import android.slc.box.core.scope.IntentScope;
 import android.slc.box.rxlifecycle.RxLifecycleDelegate;
 import android.slc.box.rxlifecycle.RxLifecycleDelegateImp;
@@ -10,9 +12,9 @@ import com.trello.rxlifecycle3.LifecycleTransformer;
 import de.saxsys.mvvmfx.InjectScope;
 import de.saxsys.mvvmfx.SceneLifecycle;
 import de.saxsys.mvvmfx.ViewModel;
-import de.saxsys.mvvmfx.utils.notifications.NotificationObserver;
+import javafx.beans.property.ReadOnlyProperty;
+import javafx.beans.value.ObservableValue;
 
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -56,18 +58,23 @@ public class BaseViewModel implements ViewModel, SceneLifecycle {
      */
     protected final List<VmBox> vmBoxList = new ArrayList<>();
 
-    private final NotificationObserver intentNotificationObserver = new NotificationObserver() {
+    protected final WrapDataChangeListener<Object> loadIntentScopeChangeListener = new WrapDataChangeListener<Object>() {
         @Override
-        public void receivedNotification(String key, Object... payload) {
-            onIntentScopeNotificationObserver(key, payload);
+        public void changed(ObservableValue<? extends ValueWrap<Object>> observable, ValueWrap<Object> oldValue, ValueWrap<Object> newValue) {
+            WrapDataChangeListener.super.changed(observable, oldValue, newValue);
+            if (observable instanceof ReadOnlyProperty) {
+                ReadOnlyProperty<?> readOnlyProperty = (ReadOnlyProperty<?>) observable;
+                onLoadIntentScopeChange(readOnlyProperty.getName(), newValue == null ? null : newValue.getData());
+            }
+
+        }
+
+        @Override
+        public void onChanged(Object value) {
+
         }
     };
 
-    private final WeakReference<NotificationObserver> intentNotificationObserverWR = new WeakReference<>(intentNotificationObserver);
-
-    protected NotificationObserver getIntentNotificationObserver() {
-        return intentNotificationObserverWR.get();
-    }
 
     /**
      * 初始化，由框架自动调用
@@ -93,7 +100,7 @@ public class BaseViewModel implements ViewModel, SceneLifecycle {
         return this.intentScope;
     }
 
-    private void onIntentScopeNotificationObserver(String key, Object... payload) {
+    private void onLoadIntentScopeChange(String key, Object payload) {
         if (IntentScope.EVENT_VIEW_RESULT.equals(key)) {
             onIntentResultView(payload);
         } else if (IntentScope.EVENT_LIST_REFRESH.equals(key)) {
@@ -103,15 +110,15 @@ public class BaseViewModel implements ViewModel, SceneLifecycle {
         }
     }
 
-    protected void onIntentResultView(Object... payload) {
+    protected void onIntentResultView(Object payload) {
 
     }
 
-    protected void onIntentRefreshList(Object... payload) {
+    protected void onIntentRefreshList(Object payload) {
 
     }
 
-    protected void onIntentEvent(String key, Object... payload) {
+    protected void onIntentEvent(String key, Object payload) {
 
     }
 
@@ -216,4 +223,5 @@ public class BaseViewModel implements ViewModel, SceneLifecycle {
     protected void finishView() {
         publish(EVENT_FINISH_VIEW);
     }
+
 }
