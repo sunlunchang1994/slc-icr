@@ -1,6 +1,6 @@
 package android.slc.box.core.ui;
 
-import de.saxsys.mvvmfx.utils.notifications.NotificationObserver;
+import android.slc.box.core.notification.NotificationObserver;
 import javafx.application.Platform;
 import javafx.stage.WindowEvent;
 
@@ -129,15 +129,15 @@ public class ViewLifeViewLifeHandleImpl implements ViewLifeHandle, NotificationO
         }
     }
 
-    @Override
-    public final void handle(WindowEvent event) {
+    /*@Override
+    public final boolean handle(WindowEvent event) {
         if (WindowEvent.WINDOW_CLOSE_REQUEST.equals(event.getEventType())) {
             if (this.vm != null) {
                 //onDestroy();
                 this.vm.onViewRemoved(false);
             }
         }
-    }
+    }*/
 
     @Override
     public void receivedNotification(String key, Object... payload) {

@@ -2,11 +2,16 @@ package android.slc.box.core.launcher;
 
 import android.slc.box.core.controller.EventPlusHandler;
 import android.slc.box.core.scope.IntentScope;
+import android.slc.box.core.utils.WindowUtils;
 import android.slc.box.core.virtual_android.Bundle;
 import de.saxsys.mvvmfx.*;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.event.EventHandler;
 import javafx.scene.Parent;
 import javafx.scene.layout.Pane;
 import javafx.stage.Window;
+import javafx.stage.WindowEvent;
 import org.apache.commons.lang3.ArrayUtils;
 
 import java.util.ArrayList;
@@ -25,15 +30,19 @@ public abstract class WindowLauncherImpl<T extends Window> implements WindowLaun
         this.window = window;
         this.stylesheets = stylesheets;
         this.bundle = bundle;
-        if (this.getWindow() != null) {
-            if (this.requireWindow().getOnCloseRequest() instanceof EventPlusHandler) {
-                this.onCloseEventHandler = (EventPlusHandler) this.requireWindow().getOnCloseRequest();
-            } else {
-                this.onCloseEventHandler = new EventPlusHandler();
-                this.requireWindow().setOnCloseRequest(this.onCloseEventHandler);
-            }
-        } else {
-            this.onCloseEventHandler = null;
+        this.onCloseEventHandler = WindowUtils.getOnWindowCloseRequest(this.getWindow());
+        if (this.onCloseEventHandler != null) {
+            requireWindow().onCloseRequestProperty().addListener(new ChangeListener<EventHandler<WindowEvent>>() {
+                @Override
+                public void changed(ObservableValue<? extends EventHandler<WindowEvent>> observable, EventHandler<WindowEvent> oldValue, EventHandler<WindowEvent> newValue) {
+                    if (newValue == onCloseEventHandler) {
+                        return;
+                    }
+                    if (oldValue == onCloseEventHandler) {
+                        requireWindow().setOnCloseRequest(onCloseEventHandler);
+                    }
+                }
+            });
         }
     }
 
@@ -70,16 +79,6 @@ public abstract class WindowLauncherImpl<T extends Window> implements WindowLaun
     @Override
     public void removeOnWindowsCloseListener(EventPlusHandler.EventPlusHandlerListener onWindowsCloseListener) {
         this.onCloseEventHandler.removeEventPlusHandlerListener(onWindowsCloseListener);
-    }
-
-    /**
-     * 切换视图
-     *
-     * @param rootView 传递一个跟布局
-     */
-    @Override
-    public void switchView(Parent rootView) {
-        requireWindow().getScene().setRoot(rootView);
     }
 
     @Override

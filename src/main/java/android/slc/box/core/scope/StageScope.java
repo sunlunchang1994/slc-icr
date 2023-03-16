@@ -1,14 +1,13 @@
 package android.slc.box.core.scope;
 
 import android.slc.box.core.launcher.StageLauncherConfig;
-import de.saxsys.mvvmfx.Scope;
 import javafx.stage.Stage;
 
 /**
  * @author slc
  * @date 2022/09/21 上午 10:56
  */
-public class StageScope implements Scope {
+public class StageScope extends ProtectedScopeImpl {
     private final Stage ownerStage;
     private final Stage currentStage;
     private final StageLauncherConfig stageLauncherConfig;

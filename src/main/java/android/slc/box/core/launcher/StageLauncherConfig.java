@@ -1,6 +1,7 @@
 package android.slc.box.core.launcher;
 
 import android.slc.box.core.controller.EventPlusHandler;
+import android.slc.box.core.utils.StageUtils;
 import android.slc.box.core.utils.ViewUtils;
 import io.reactivex.annotations.NonNull;
 import io.reactivex.annotations.Nullable;
@@ -98,11 +99,11 @@ public interface StageLauncherConfig {
             targetStage.setY(srcStage.getY());
         }
         Platform.runLater(() -> {
-            syncStageParamsRunLast(srcStage,targetStage,syncType);
+            syncStageParamsRunLast(srcStage, targetStage, syncType);
         });
     }
 
-    default void syncStageParamsRunLast(@Nullable Stage srcStage, @NonNull Stage targetStage, SyncType syncType){
+    default void syncStageParamsRunLast(@Nullable Stage srcStage, @NonNull Stage targetStage, SyncType syncType) {
         if (srcStage == null) {
             return;
         }
@@ -132,19 +133,11 @@ public interface StageLauncherConfig {
             return;
         }
         ownerStage.hide();
-        EventPlusHandler onCloseEventHandler;
-        if (currentStage.getOnCloseRequest() instanceof EventPlusHandler) {
-            onCloseEventHandler = (EventPlusHandler) currentStage.getOnCloseRequest();
-        } else {
-            onCloseEventHandler = new EventPlusHandler();
-            currentStage.setOnCloseRequest(onCloseEventHandler);
-        }
-        onCloseEventHandler.addEventPlusHandlerListener(new EventPlusHandler.EventPlusHandlerListener() {
+        StageUtils.addOnWindowCloseRequest(currentStage, new EventPlusHandler.EventPlusHandlerListener() {
             @Override
-            public void handle(WindowEvent event) {
-                onCloseEventHandler.removeEventPlusHandlerListener(this);
+            public boolean handle(WindowEvent event) {
                 onWindowCloseEventHandler(event, ownerStage, currentStage);
-
+                return true;
             }
 
             @Override

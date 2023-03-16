@@ -63,16 +63,6 @@ public interface WindowLauncherBridge<WL extends WindowLauncher<T>, T extends Wi
         getWindowLauncher().switchScene(scene);
     }
 
-    /**
-     * 切换视图
-     *
-     * @param rootView 传递一个跟布局
-     */
-    @Override
-    default void switchView(Parent rootView) {
-        getWindowLauncher().switchView(rootView);
-    }
-
     @Override
     default <ViewType extends FxmlView<? extends ViewModelType>, ViewModelType extends ViewModel> void switchView(Class<ViewType> viewClass, Bundle bundle, Scope... scopes) {
         getWindowLauncher().switchView(viewClass, bundle, scopes);

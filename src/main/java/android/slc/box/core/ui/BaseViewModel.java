@@ -1,7 +1,7 @@
 package android.slc.box.core.ui;
 
-import android.slc.box.commonlibrary.compat.ValueWrap;
-import android.slc.box.core.property.WrapDataChangeListener;
+import android.slc.box.core.notification.NotificationObserver;
+import android.slc.box.core.notification.SaxSysNotificationObserver2;
 import android.slc.box.core.scope.IntentScope;
 import android.slc.box.rxlifecycle.RxLifecycleDelegate;
 import android.slc.box.rxlifecycle.RxLifecycleDelegateImp;
@@ -11,9 +11,6 @@ import cn.hutool.log.LogFactory;
 import com.trello.rxlifecycle3.LifecycleTransformer;
 import de.saxsys.mvvmfx.InjectScope;
 import de.saxsys.mvvmfx.SceneLifecycle;
-import de.saxsys.mvvmfx.ViewModel;
-import javafx.beans.property.ReadOnlyProperty;
-import javafx.beans.value.ObservableValue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +21,7 @@ import java.util.List;
  * @author slc
  * @date 2022/03/21 下午 1:42
  */
-public class BaseViewModel implements ViewModel, SceneLifecycle {
+public class BaseViewModel extends ProtectedViewModelImpl implements SceneLifecycle {
     protected final static Log LOG = LogFactory.get();
     public final static String EVENT_ON_VIEW_ADDED = "onViewAdded";
     public final static String EVENT_ON_VIEW_REMOVED = "onViewRemoved";
@@ -58,24 +55,13 @@ public class BaseViewModel implements ViewModel, SceneLifecycle {
      */
     protected final List<VmBox> vmBoxList = new ArrayList<>();
 
-    protected final WrapDataChangeListener<Object> loadIntentScopeChangeListener = new WrapDataChangeListener<Object>() {
+    protected final NotificationObserver loadIntentScopeChangeListener = new NotificationObserver() {
         @Override
-        public void changed(ObservableValue<? extends ValueWrap<Object>> observable, ValueWrap<Object> oldValue, ValueWrap<Object> newValue) {
-            WrapDataChangeListener.super.changed(observable, oldValue, newValue);
-            if (observable instanceof ReadOnlyProperty) {
-                ReadOnlyProperty<?> readOnlyProperty = (ReadOnlyProperty<?>) observable;
-                onLoadIntentScopeChange(readOnlyProperty.getName(), newValue == null ? null : newValue.getData());
-            }else{
-                onLoadIntentScopeChange(null, newValue == null ? null : newValue.getData());
-            }
+        public void receivedNotification(String key, Object... payload) {
+            onLoadIntentScopeChange(key, payload);
         }
 
-        @Override
-        public void onChanged(Object value) {
-
-        }
     };
-
 
     /**
      * 初始化，由框架自动调用
@@ -101,11 +87,11 @@ public class BaseViewModel implements ViewModel, SceneLifecycle {
         return this.intentScope;
     }
 
-    private void onLoadIntentScopeChange(String key, Object payload) {
+    private void onLoadIntentScopeChange(String key, Object... payload) {
         if (IntentScope.EVENT_VIEW_RESULT.equals(key)) {
-            onIntentResultView(payload);
+            onIntentResultView(SaxSysNotificationObserver2.getResultByView(payload));
         } else if (IntentScope.EVENT_LIST_REFRESH.equals(key)) {
-            onIntentRefreshList(payload);
+            onIntentRefreshList(SaxSysNotificationObserver2.getResultByView(payload));
         } else {
             onIntentEvent(key, payload);
         }
@@ -119,7 +105,7 @@ public class BaseViewModel implements ViewModel, SceneLifecycle {
 
     }
 
-    protected void onIntentEvent(String key, Object payload) {
+    protected void onIntentEvent(String key, Object... payload) {
 
     }
 
@@ -160,15 +146,20 @@ public class BaseViewModel implements ViewModel, SceneLifecycle {
 
     /**
      * 来自系统
-     *
+     * 不推荐调用
      * @param fromFrame
      */
-    public final void onViewRemoved(boolean fromFrame) {
-        LOG.info("ViewModel.onViewRemoved");
-        this.rxLifecycleDelegate.onPause();
-        publish(EVENT_ON_VIEW_REMOVED);
-        if (isStraightManDestroyType() || !fromFrame) {
-            publish(EVENT_ON_VIEW_DESTROY);
+    @Deprecated
+    protected final void onViewRemoved(boolean fromFrame) {
+        try {
+            LOG.info("ViewModel.onViewRemoved");
+            this.rxLifecycleDelegate.onPause();
+            publish(EVENT_ON_VIEW_REMOVED);
+            if (isStraightManDestroyType() || !fromFrame) {
+                publish(EVENT_ON_VIEW_DESTROY);
+            }
+        } catch (Exception e) {
+            Log.get().info("");
         }
     }
 

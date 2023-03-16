@@ -9,12 +9,39 @@ import de.saxsys.mvvmfx.ViewTuple;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Window;
 
 import java.util.Collection;
 import java.util.List;
 
 public interface WindowLauncher<T extends Window> {
+
+    public static String ID_SCENE_ROOT_PANE = "sceneRootPane";
+
+    /**
+     * 是否是场景根节点
+     *
+     * @param scene
+     * @return
+     */
+    static boolean isSceneRootPane(Scene scene) {
+        return scene.getRoot() != null && WindowLauncher.ID_SCENE_ROOT_PANE.equals(scene.getRoot().getId());
+    }
+
+    /**
+     * 获取场景根节点
+     *
+     * @param scene
+     * @return
+     */
+    static Pane getSceneRootPane(Scene scene) {
+        if (isSceneRootPane(scene)) {
+            return (Pane) scene.getRoot();
+        }
+        return null;
+    }
+
     /**
      * 获取主题
      *
@@ -74,7 +101,15 @@ public interface WindowLauncher<T extends Window> {
      *
      * @param rootView 传递一个跟布局
      */
-    void switchView(Parent rootView);
+    default void switchView(Parent rootView) {
+        Pane sceneRootPaneRoot = getSceneRootPane(requireWindow().getScene());
+        if (sceneRootPaneRoot != null) {
+            sceneRootPaneRoot.getChildren().clear();
+            sceneRootPaneRoot.getChildren().add(rootView);
+        } else {
+            requireWindow().getScene().setRoot(rootView);
+        }
+    }
 
     /**
      * 切换视图
@@ -172,7 +207,9 @@ public interface WindowLauncher<T extends Window> {
      * @param parent
      */
     default void launcherWindow(T targetWindow, Parent parent) {
-        this.launcherWindow(targetWindow, new Scene(parent));
+        StackPane rootPane = new StackPane(parent);
+        rootPane.setId(ID_SCENE_ROOT_PANE);
+        this.launcherWindow(targetWindow, new Scene(rootPane));
     }
 
     /**

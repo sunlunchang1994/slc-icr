@@ -10,6 +10,7 @@ import de.saxsys.mvvmfx.InjectScope;
  * @date 2022/03/21 下午 1:42
  */
 public class BaseStageViewModel extends BaseViewModel {
+
     @InjectScope
     private StageScope stageScope;
 
@@ -20,6 +21,6 @@ public class BaseStageViewModel extends BaseViewModel {
     @Override
     protected void onCleared() {
         super.onCleared();
-        this.stageScope=null;
+        this.stageScope = null;
     }
 }

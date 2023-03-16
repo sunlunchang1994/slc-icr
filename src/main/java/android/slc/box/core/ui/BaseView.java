@@ -78,7 +78,7 @@ public abstract class BaseView<VM extends BaseViewModel, WL extends WindowLaunch
 
     private void initWindowLauncher() {
         this.windowLauncher = setWindowLauncher();
-        addOnWindowsCloseListener(getViewLifeHandle());
+        //addOnWindowsCloseListener(getViewLifeHandle());
     }
 
     @Override
@@ -112,8 +112,9 @@ public abstract class BaseView<VM extends BaseViewModel, WL extends WindowLaunch
 
     @Override
     public void onDestroy() {
-        removeOnWindowsCloseListener(getViewLifeHandle());
+        //removeOnWindowsCloseListener(getViewLifeHandle());
         getViewModel().clear();
+        //this.windowLauncher = null;
         this.appVm = null;
         LOG.info("View.onDestroy");
     }
@@ -158,6 +159,10 @@ public abstract class BaseView<VM extends BaseViewModel, WL extends WindowLaunch
 
     protected Pane getBoxContentPane() {
         return boxContentPane;
+    }
+
+    protected Pane getScreenRootPane() {
+        return (Pane) getBoxContentPane().getScene().getRoot();
     }
 
     //操作区

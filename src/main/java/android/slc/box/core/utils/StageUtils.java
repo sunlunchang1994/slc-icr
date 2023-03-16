@@ -7,7 +7,7 @@ import javafx.stage.Window;
 import javafx.stage.WindowEvent;
 import org.jetbrains.annotations.NotNull;
 
-public class StageUtils {
+public class StageUtils extends WindowUtils{
 
     /**
      * StageStyle是否没有系统装饰栏
@@ -36,17 +36,6 @@ public class StageUtils {
     public static void setWindowMaxSizeFromViewUtils(@NotNull Stage stage) {
         stage.setMaxWidth(ViewUtils.getAppWindowMaxWidth());
         stage.setMaxHeight(ViewUtils.getAppWindowMaxHeight());
-    }
-
-    /**
-     * 关闭窗口
-     *
-     * @param window
-     */
-    public static void destroy(Window window) {
-        if (window != null) {
-            window.fireEvent(new WindowEvent(window, WindowEvent.WINDOW_CLOSE_REQUEST));
-        }
     }
 
 }

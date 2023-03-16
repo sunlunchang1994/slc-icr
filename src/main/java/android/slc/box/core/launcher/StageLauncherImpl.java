@@ -1,6 +1,8 @@
 package android.slc.box.core.launcher;
 
+import android.slc.box.core.controller.EventPlusHandler;
 import android.slc.box.core.scope.StageScope;
+import android.slc.box.core.utils.WindowUtils;
 import android.slc.box.core.virtual_android.Bundle;
 import cn.hutool.core.util.ArrayUtil;
 import de.saxsys.mvvmfx.FxmlView;
@@ -10,6 +12,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
 
 import java.util.List;
 
@@ -53,6 +56,26 @@ public class StageLauncherImpl extends WindowLauncherImpl<Stage> implements Stag
 
     @Override
     public void launcherWindow(Stage targetWindow, Scene scene) {
+        Pane sceneRootPane = WindowLauncher.getSceneRootPane(scene);
+        if (sceneRootPane != null) {
+            WindowUtils.addOnWindowCloseRequest(targetWindow, new EventPlusHandler.EventPlusHandlerListener() {
+                @Override
+                public boolean handle(WindowEvent event) {
+                    if (!event.isConsumed()) {
+                        if (WindowLauncher.ID_SCENE_ROOT_PANE.equals(scene.getRoot().getId())) {
+                            sceneRootPane.getChildren().clear();
+                        }
+                        return true;
+                    }
+                    return false;
+                }
+
+                @Override
+                public int getPriority() {
+                    return Integer.MAX_VALUE;
+                }
+            });
+        }
         applyStyle(scene);
         targetWindow.setScene(scene);
         targetWindow.show();
