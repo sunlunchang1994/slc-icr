@@ -2,6 +2,7 @@ package android.slc.box.core.ui;
 
 import android.slc.box.core.launcher.WindowLauncher;
 import android.slc.box.core.launcher.WindowLauncherBridge;
+import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.log.Log;
 import cn.hutool.log.LogFactory;
 import de.saxsys.mvvmfx.FxmlView;
@@ -11,6 +12,7 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Window;
 
 import java.lang.ref.WeakReference;
+import java.util.Objects;
 
 /**
  * @author slc
@@ -126,9 +128,16 @@ public abstract class BaseView<VM extends BaseViewModel, WL extends WindowLaunch
 
     @Override
     public void finishView() {
-        if (getBoxContentPane().getParent() != null) {
-            ((Pane) getBoxContentPane().getParent()).getChildren().remove(getBoxContentPane());
+        Pane boxContentPaneParent = (Pane) getBoxContentPane().getParent();
+        if (Objects.equals(getBoxContentPane(), getScreenRootPane()) || boxContentPaneParent == null) {
+            finish();
+            return;
         }
+        if (Objects.equals(boxContentPaneParent, getScreenRootPane()) && CollectionUtil.size(boxContentPaneParent.getChildren()) == 1) {
+            finish();
+            return;
+        }
+        boxContentPaneParent.getChildren().remove(getBoxContentPane());
     }
 
     //ViewLifeWrap end
