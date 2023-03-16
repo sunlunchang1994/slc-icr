@@ -154,6 +154,9 @@ public class ViewLifeViewLifeHandleImpl implements ViewLifeHandle, NotificationO
             case BaseViewModel.EVENT_FINISH_WINDOW:
                 finish();
                 break;
+            case BaseViewModel.EVENT_FINISH_VIEW:
+                finishView();
+                break;
         }
     }
 }
