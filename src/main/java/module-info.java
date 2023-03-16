@@ -49,6 +49,7 @@ module android.slc.box {
     exports android.slc.box.core.compat;
     exports android.slc.box.core.provider;
     exports android.slc.box.core.property;
+    exports android.slc.box.core.notification;
     exports android.slc.box.core.utils;
     exports android.slc.box.core.virtual_android;
     exports android.slc.box.commonlibrary;
