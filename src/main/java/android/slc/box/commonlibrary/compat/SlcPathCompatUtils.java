@@ -53,11 +53,11 @@ public class SlcPathCompatUtils {
     /**
      * 获取缓存文件
      *
-     * @param cacheName
+     * @param path
      * @return
      */
-    public static File createAppCacheFile(String cacheName) {
-        return new File(getAppCachePath(), cacheName);
+    public static File createAppCacheFile(String... path) {
+        return FileUtil.file(FileUtil.file(getAppCachePath()), path);
     }
 
     /**
@@ -77,13 +77,13 @@ public class SlcPathCompatUtils {
     }
 
     /**
-     * 获取缓存文件
+     * 创建appDb文件
      *
-     * @param cacheName
+     * @param path
      * @return
      */
-    public static File createAppDbFile(String cacheName) {
-        return new File(getAppDbPath(), cacheName);
+    public static File createAppDbFile(String... path) {
+        return FileUtil.file(FileUtil.file(getAppDbPath()), path);
     }
 
     //*************************************  file  *************************//
@@ -93,12 +93,12 @@ public class SlcPathCompatUtils {
         return appFilePath;
     }
 
-    public static File createAppFileFile(String fileName) {
-        return new File(getAppFilePath(), fileName);
+    public static File createAppFileFile(String... path) {
+        return FileUtil.file(FileUtil.file(getAppFilePath()), path);
     }
 
-    public static String getAppFileFilePath(String fileName) {
-        return createAppFileFile(fileName).getAbsolutePath();
+    public static String getAppFileFilePath(String... path) {
+        return createAppFileFile(path).getAbsolutePath();
     }
 
     /**
