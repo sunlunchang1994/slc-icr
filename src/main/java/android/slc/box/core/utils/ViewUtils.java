@@ -92,7 +92,7 @@ public class ViewUtils {
      * @param pane
      * @return
      */
-    public static boolean paneChildrenIsAllVisible(Pane pane) {
+    public static boolean paneChildrenIsAllHide(Pane pane) {
         if (pane == null || pane.getChildren().isEmpty()) {
             return true;
         }
@@ -111,7 +111,7 @@ public class ViewUtils {
         if (pane == null) {
             return false;
         }
-        boolean paneChildrenIsAllVisible = paneChildrenIsAllVisible(pane);
+        boolean paneChildrenIsAllVisible = paneChildrenIsAllHide(pane);
         pane.setVisible(!paneChildrenIsAllVisible);
         return pane.isVisible();
     }
