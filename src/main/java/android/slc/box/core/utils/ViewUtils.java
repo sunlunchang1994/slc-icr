@@ -1,8 +1,10 @@
 package android.slc.box.core.utils;
 
+import cn.hutool.core.collection.CollectionUtil;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
 import javafx.stage.Window;
 
 import java.awt.*;
@@ -81,7 +83,33 @@ public class ViewUtils {
      */
     public static void setGone(Node node, boolean gone) {
         node.setVisible(!gone);
-        node.setManaged(!gone);
+        //node.setManaged(!gone);
+    }
+
+    /**
+     * 子节点是否全部隐藏
+     *
+     * @param pane
+     * @return
+     */
+    public static boolean paneChildrenIsAllVisible(Pane pane) {
+        if (pane.getChildren().isEmpty()) {
+            return true;
+        }
+        Node visibleNode = CollectionUtil.findOne(pane.getChildren(), Node::isVisible);
+        return visibleNode == null;
+    }
+
+    /**
+     * 更新视图显示根据所有的子节点
+     * 当所有子节点隐藏时，本节点隐藏，当有一个子节点显示时，本节点显示
+     * @param pane
+     * @return
+     */
+    public static boolean updateVisibleWithAllChildrenVisible(Pane pane) {
+        boolean paneChildrenIsAllVisible = paneChildrenIsAllVisible(pane);
+        pane.setVisible(!paneChildrenIsAllVisible);
+        return pane.isVisible();
     }
 
     public static DraggedWindow applyDragged(Node node) {
