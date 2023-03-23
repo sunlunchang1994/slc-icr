@@ -93,7 +93,7 @@ public class ViewUtils {
      * @return
      */
     public static boolean paneChildrenIsAllVisible(Pane pane) {
-        if (pane.getChildren().isEmpty()) {
+        if (pane == null || pane.getChildren().isEmpty()) {
             return true;
         }
         Node visibleNode = CollectionUtil.findOne(pane.getChildren(), Node::isVisible);
@@ -103,13 +103,31 @@ public class ViewUtils {
     /**
      * 更新视图显示根据所有的子节点
      * 当所有子节点隐藏时，本节点隐藏，当有一个子节点显示时，本节点显示
+     *
      * @param pane
      * @return
      */
     public static boolean updateVisibleWithAllChildrenVisible(Pane pane) {
+        if (pane == null) {
+            return false;
+        }
         boolean paneChildrenIsAllVisible = paneChildrenIsAllVisible(pane);
         pane.setVisible(!paneChildrenIsAllVisible);
         return pane.isVisible();
+    }
+
+    /**
+     * 设置所有子节点的显示状态
+     * @param pane
+     * @param visible
+     */
+    public static void setAllChildrenVisible(Pane pane,boolean visible) {
+        if (pane == null) {
+            return;
+        }
+        CollectionUtil.forEach(pane.getChildren(), (value, index) -> {
+            value.setVisible(visible);
+        });
     }
 
     public static DraggedWindow applyDragged(Node node) {
