@@ -35,10 +35,10 @@
         <commons.long3.version>3.10</commons.long3.version>
         <!--hutool-->
         <hutool.all.version>5.7.22</hutool.all.version>
-        <!--切面-->
-        <cglib.version>3.2.7</cglib.version>
+        <oshi.version>6.4.0</oshi.version>
         <!--日志-->
         <logback.version>1.1.2</logback.version>
+
         <!--mvvm-->
         <mvvmfx.version>1.8.0</mvvmfx.version>
         <guice.version>5.1.0</guice.version>
@@ -126,6 +126,14 @@
             <artifactId>hutool-all</artifactId>
             <version>${hutool.all.version}</version>
         </dependency>
+
+        <!-- 获取系统信息 -->
+        <dependency>
+            <groupId>com.github.oshi</groupId>
+            <artifactId>oshi-core</artifactId>
+            <version>${oshi.version}</version>
+        </dependency>
+
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>

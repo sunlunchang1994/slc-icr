@@ -10,6 +10,8 @@ import javafx.stage.Window;
 import java.awt.*;
 
 public class ViewUtils {
+    public static final int MATCH_PARENT = -1;
+    public static final int WRAP_CONTENT = -2;
     private static double APP_WINDOW_MIN_WIDTH = 1138;
     private static double App_WINDOW_MIN_HEIGHT = 640;
 
