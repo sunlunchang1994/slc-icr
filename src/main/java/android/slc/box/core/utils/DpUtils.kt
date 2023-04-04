@@ -1,22 +1,22 @@
 package android.slc.box.core.utils
 
 
-class DpUtils(private val windowWidth: Int? = null) {
+class DpUtils(private val windowSize: Int? = null) {
     companion object {
-        const val CMS_SCREEN_WIDTH = 411.0
-        private val WINDOW_MAX_WIDTH = ViewUtils.getAppWindowMaxWidth()
+        const val CMS_SCREEN_SIZE = 411.0
+        private val WINDOW_MAX_SIZE = ViewUtils.getAppWindowMaxWidth().coerceAtMost(ViewUtils.getAppWindowMaxHeight())
     }
 
-    private fun getWindowWidth(): Double {
-        return windowWidth?.toDouble() ?: WINDOW_MAX_WIDTH
+    private fun getWindowSize(): Double {
+        return windowSize?.toDouble() ?: WINDOW_MAX_SIZE
     }
 
     private fun getPxScale(): Double {
-        return getWindowWidth() / CMS_SCREEN_WIDTH
+        return getWindowSize() / CMS_SCREEN_SIZE
     }
 
     private fun getDpScale(): Double {
-        return CMS_SCREEN_WIDTH / getWindowWidth()
+        return CMS_SCREEN_SIZE / getWindowSize()
     }
 
     fun dp2Px(value: Int): Double {
