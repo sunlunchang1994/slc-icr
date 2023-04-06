@@ -66,6 +66,26 @@ public class ViewUtils {
     }
 
     /**
+     * 获取屏幕宽度
+     *
+     * @return
+     */
+    public static double getScreenWidth() {
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        return screenSize.getWidth();
+    }
+
+    /**
+     * 获取屏幕高度
+     *
+     * @return
+     */
+    public static double getScreenHeight() {
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        return screenSize.getHeight();
+    }
+
+    /**
      * 失去焦点
      *
      * @param node
