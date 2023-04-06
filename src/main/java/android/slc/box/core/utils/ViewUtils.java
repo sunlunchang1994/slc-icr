@@ -84,8 +84,18 @@ public class ViewUtils {
      * @param gone
      */
     public static void setGone(Node node, boolean gone) {
-        node.setVisible(!gone);
-        //node.setManaged(!gone);
+        setInvisible(node, gone);
+        node.setManaged(!gone);
+    }
+
+    /**
+     * 设置不可见
+     *
+     * @param node
+     * @param invisible
+     */
+    public static void setInvisible(Node node, boolean invisible) {
+        node.setVisible(!invisible);
     }
 
     /**
@@ -120,10 +130,11 @@ public class ViewUtils {
 
     /**
      * 设置所有子节点的显示状态
+     *
      * @param pane
      * @param visible
      */
-    public static void setAllChildrenVisible(Pane pane,boolean visible) {
+    public static void setAllChildrenVisible(Pane pane, boolean visible) {
         if (pane == null) {
             return;
         }
@@ -152,8 +163,8 @@ public class ViewUtils {
             this.window = node.getScene().getWindow();
         }
 
-        private Window getWindow(){
-            if(window!=null){
+        private Window getWindow() {
+            if (window != null) {
                 return window;
             }
             window = node.getScene().getWindow();
