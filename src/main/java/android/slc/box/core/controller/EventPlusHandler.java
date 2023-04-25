@@ -1,5 +1,7 @@
 package android.slc.box.core.controller;
 
+import android.slc.box.core.utils.interference.HandlerInterferenceManager;
+import android.slc.box.core.utils.interference.OnHandlerInterference;
 import javafx.event.EventHandler;
 import javafx.stage.WindowEvent;
 
@@ -14,7 +16,7 @@ import java.util.List;
  */
 public class EventPlusHandler implements EventHandler<WindowEvent> {
 
-    private final List<EventPlusHandlerListener> eventPlusHandlerListenerList = new ArrayList<>();
+    private final HandlerInterferenceManager<EventPlusHandlerListener,WindowEvent> handlerInterferenceManager = new HandlerInterferenceManager<>();
     private boolean listenerTraverseSpecies = false;
     private final List<AwaitEventPlusHandlerListener> awaitEventPlusHandlerListenerList = new ArrayList<>();
 
@@ -28,7 +30,7 @@ public class EventPlusHandler implements EventHandler<WindowEvent> {
             awaitEventPlusHandlerListenerList.add(new AwaitEventPlusHandlerListener(eventPlusHandlerListener, AwaitEventPlusHandlerListener.AwaitEventType.ADD));
             return;
         }
-        eventPlusHandlerListenerList.add(eventPlusHandlerListener);
+        handlerInterferenceManager.add(eventPlusHandlerListener);
     }
 
     /**
@@ -41,7 +43,7 @@ public class EventPlusHandler implements EventHandler<WindowEvent> {
             awaitEventPlusHandlerListenerList.add(new AwaitEventPlusHandlerListener(eventPlusHandlerListener, AwaitEventPlusHandlerListener.AwaitEventType.REMOVE));
             return;
         }
-        eventPlusHandlerListenerList.remove(eventPlusHandlerListener);
+        handlerInterferenceManager.remove(eventPlusHandlerListener);
     }
 
     /**
@@ -56,8 +58,7 @@ public class EventPlusHandler implements EventHandler<WindowEvent> {
         //监听迭代
         listenerTraverseSpecies = true;
         //按照优先级排序
-        eventPlusHandlerListenerList.sort(Comparator.comparingInt(EventPlusHandlerListener::getPriority));
-        Iterator<EventPlusHandlerListener> eventPlusHandlerListenerListIterator = eventPlusHandlerListenerList.iterator();
+        Iterator<EventPlusHandlerListener> eventPlusHandlerListenerListIterator = handlerInterferenceManager.iterator();
         EventPlusHandlerListener eventPlusHandlerListener;
         while (eventPlusHandlerListenerListIterator.hasNext()) {
             //获取下一个监听进行处理
@@ -75,10 +76,10 @@ public class EventPlusHandler implements EventHandler<WindowEvent> {
         for (AwaitEventPlusHandlerListener awaitEventPlusHandlerListener : awaitEventPlusHandlerListenerList) {
             switch (awaitEventPlusHandlerListener.awaitEventType) {
                 case ADD:
-                    eventPlusHandlerListenerList.add(awaitEventPlusHandlerListener.eventPlusHandlerListener);
+                    handlerInterferenceManager.add(awaitEventPlusHandlerListener.eventPlusHandlerListener);
                     break;
                 case REMOVE:
-                    eventPlusHandlerListenerList.remove(awaitEventPlusHandlerListener.eventPlusHandlerListener);
+                    handlerInterferenceManager.remove(awaitEventPlusHandlerListener.eventPlusHandlerListener);
                     break;
             }
         }
@@ -93,26 +94,7 @@ public class EventPlusHandler implements EventHandler<WindowEvent> {
     /**
      * 窗口关闭监听
      */
-    public interface EventPlusHandlerListener {
-        int PRIORITY_HIGHEST = 0;
-        int PRIORITY_LOWEST = 100;
-        //常用
-        int PRIORITY_COMMONLY = 50;
-
-        /**
-         * 关闭监听
-         * 返回值 返回true则表示后续不在监听，false反之
-         */
-        boolean handle(WindowEvent event);
-
-        /**
-         * 优先级
-         *
-         * @return
-         */
-        default int getPriority() {
-            return PRIORITY_COMMONLY;
-        }
+    public interface EventPlusHandlerListener extends OnHandlerInterference<WindowEvent> {
 
         /**
          * 被消耗了是否也监听
