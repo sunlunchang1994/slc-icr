@@ -8,6 +8,7 @@ import cn.hutool.log.LogFactory;
 import de.saxsys.mvvmfx.FxmlView;
 import de.saxsys.mvvmfx.InjectViewModel;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Window;
 
@@ -171,7 +172,11 @@ public abstract class BaseView<VM extends BaseViewModel, WL extends WindowLaunch
     }
 
     protected Pane getScreenRootPane() {
-        return (Pane) getBoxContentPane().getScene().getRoot();
+        Scene scene = getBoxContentPane().getScene();
+        if (scene == null) {
+            return null;
+        }
+        return (Pane) scene.getRoot();
     }
 
     //操作区

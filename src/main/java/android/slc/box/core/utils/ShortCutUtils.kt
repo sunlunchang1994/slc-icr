@@ -1,6 +1,8 @@
 package android.slc.box.core.utils
 
-import cn.hutool.core.swing.DesktopUtil
+import cn.hutool.core.io.FileUtil
+import cn.hutool.core.io.file.FileNameUtil
+import java.awt.SystemColor.desktop
 import java.io.File
 import javax.swing.filechooser.FileSystemView
 
@@ -15,105 +17,132 @@ object ShortCutUtils {
      * 创建快捷方式
      *
      * @param lnkFile 快捷文件
-     * @param targetFile 源文件
+     * @param sourceFile 源文件
      */
-    fun createShortCut(lnkFile: File, targetFile: File) {
+    fun createShortCut(sourceFile: String, isCover: Boolean = true): File? {
         if (!System.getProperties().getProperty("os.name").toUpperCase().contains("WINDOWS")) {
             println("当前系统不是window系统,无法创建快捷方式!!")
-            return
+            return null
         }
-
-        val targetPath = targetFile.path
-        if (!lnkFile.parentFile.exists()) {
-            lnkFile.mkdirs()
+        val sourceFileParent: String = FileUtil.getParent(sourceFile, 1)
+        val sourceFileName: String = FileNameUtil.getPrefix(sourceFile)
+        val linkFile = FileUtil.file(sourceFileParent, "$sourceFileName.lnk")
+        if (!isCover && linkFile.exists()) {
+            return linkFile
         }
-        //原快捷方式存在,则删除
-        if (lnkFile.exists()) {
-            lnkFile.delete()
+        try {
+            linkFile.appendBytes(headFile)
+            linkFile.appendBytes(fileAttributes)
+            linkFile.appendBytes(fixedValueOne)
+            linkFile.appendBytes(sourceFile.toCharArray()[0].toString().toByteArray())
+            linkFile.appendBytes(fixedValueTwo)
+            linkFile.appendBytes(sourceFile.substring(3).toByteArray(charset("gbk")))
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
-
-        lnkFile.appendBytes(headFile)
-        lnkFile.appendBytes(fileAttributes)
-        lnkFile.appendBytes(fixedValueOne)
-        lnkFile.appendBytes(targetPath.toCharArray()[0].toString().toByteArray())
-        lnkFile.appendBytes(fixedValueTwo)
-        lnkFile.appendBytes(targetPath.substring(3).toByteArray(charset("gbk")))
+        return linkFile
     }
 
     /**
      * 创建快捷方式
      *
-     * @param lnkFilePath 快捷方式文件生成路径
-     * @param targetFilePath 源文件路径
+     * @param sourceFile 源文件
      */
-    fun createShortCut(lnkFilePath: String, targetFilePath: String) {
-        createShortCut(File(lnkFilePath), File(targetFilePath))
+    fun createShortCut(sourceFile: File, isCover: Boolean = true): File? {
+        return createShortCut(sourceFile.absolutePath, isCover)
     }
 
     /**
      * 设置软件开机启动
      *
-     * @param targetFile 源文件
+     * @param sourceFile 源文件
      */
-    fun setAppStartup(targetFile: File) {
-        val lnkFile = File(targetFile.parentFile, "temp.lnk")
-        createShortCut(lnkFile, targetFile)
-        val startUpFile = File(startup, "${targetFile.nameWithoutExtension}.lnk")
-        //复制到启动文件夹,若快捷方式已存在则覆盖原来的
-        lnkFile.copyTo(startUpFile, true)
-        //删除缓存的快捷方式
-        lnkFile.delete()
+    fun createAppStartup(sourceFile: File, isCover: Boolean = true): File? {
+        val lnkFile = createShortCut(sourceFile, isCover)
+        lnkFile?.let {
+            try {
+                val startUpFile = File(startup, "${sourceFile.nameWithoutExtension}.lnk")
+                if (isCover || !startUpFile.exists()) {
+                    //复制到启动文件夹,若快捷方式已存在则覆盖原来的
+                    lnkFile.copyTo(startUpFile, true)
+                    //删除缓存的快捷方式
+                    lnkFile.delete()
+                }
+                return if (startUpFile.exists()) {
+                    startUpFile
+                } else {
+                    null
+                }
+            } catch (e: Exception) {
+                return null
+            }
+        }
+        return null
     }
 
     /**
      * 设置软件开机启动
      *
-     * @param targetFile 源文件路径
+     * @param sourceFile 源文件路径
      */
-    fun setAppStartup(targetFilePath: String) {
-        setAppStartup(File(targetFilePath))
+    fun createAppStartup(sourceFile: String, isCover: Boolean = true): File? {
+        return createAppStartup(File(sourceFile), isCover)
     }
 
     /**
      * 设置软件桌面快捷方式
      *
-     * @param targetFile 源文件路径
+     * @param sourceFile 源文件路径
      */
-    fun createDesktopShortCut(targetFile: File, desktopShortCutName: String) {
-        val lnkFile = File(targetFile.parentFile, "temp.lnk")
-        createShortCut(lnkFile, targetFile)
-        val startUpFile = File(desktop, "${desktopShortCutName}.lnk")
-        //复制到启动文件夹,若快捷方式已存在则覆盖原来的
-        lnkFile.copyTo(startUpFile, true)
-        //删除缓存的快捷方式
-        lnkFile.delete()
+    fun createDesktopShortCut(sourceFile: File, desktopShortCutName: String, isCover: Boolean = true): File? {
+        val lnkFile = createShortCut(sourceFile, isCover)
+        lnkFile?.let {
+            try {
+                val startUpFile = File(desktop, "${desktopShortCutName}.lnk")
+                if (isCover || !startUpFile.exists()) {
+                    //复制到启动文件夹,若快捷方式已存在则覆盖原来的
+                    lnkFile.copyTo(startUpFile, true)
+                    //删除缓存的快捷方式
+                    lnkFile.delete()
+                }
+                return if (startUpFile.exists()) {
+                    startUpFile
+                } else {
+                    null
+                }
+            } catch (e: Exception) {
+                return null
+            }
+        }
+        return null
     }
 
     /**
      * 设置软件桌面快捷方式
      *
-     * @param targetFile 源文件路径
+     * @param sourceFile 源文件路径
      */
-    fun createDesktopShortCut(targetFile: File) {
-        createDesktopShortCut(targetFile, targetFile.nameWithoutExtension)
+    fun createDesktopShortCut(sourceFile: String, desktopShortCutName: String, isCover: Boolean = true): File? {
+        return createDesktopShortCut(File(sourceFile), desktopShortCutName, isCover)
     }
 
     /**
      * 设置软件桌面快捷方式
      *
-     * @param targetFile 源文件路径
+     * @param sourceFile 源文件路径
      */
-    fun createDesktopShortCut(targetFilePath: String, desktopShortCutName: String) {
-        createDesktopShortCut(File(targetFilePath),desktopShortCutName)
+    fun createDesktopShortCut(sourceFile: File, isCover: Boolean = true): File? {
+        return createDesktopShortCut(sourceFile, sourceFile.nameWithoutExtension, isCover)
     }
 
     /**
      * 设置软件桌面快捷方式
      *
-     * @param targetFile 源文件路径
+     * @param sourceFile 源文件路径
      */
-    fun createDesktopShortCut(targetFilePath: String) {
-        createDesktopShortCut(File(targetFilePath))
+    fun createDesktopShortCut(sourceFile: String, isCover: Boolean = true): File? {
+        val sourceFileTemp = File(sourceFile)
+        return createDesktopShortCut(sourceFileTemp, sourceFileTemp.nameWithoutExtension, isCover)
     }
 
     /**
