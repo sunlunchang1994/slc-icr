@@ -6,7 +6,6 @@ import javafx.event.EventHandler;
 import javafx.stage.WindowEvent;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 
@@ -16,7 +15,7 @@ import java.util.List;
  */
 public class EventPlusHandler implements EventHandler<WindowEvent> {
 
-    private final HandlerInterferenceManager<EventPlusHandlerListener,WindowEvent> handlerInterferenceManager = new HandlerInterferenceManager<>();
+    private final HandlerInterferenceManager<EventPlusHandlerListener, WindowEvent> handlerInterferenceManager = new HandlerInterferenceManager<>();
     private boolean listenerTraverseSpecies = false;
     private final List<AwaitEventPlusHandlerListener> awaitEventPlusHandlerListenerList = new ArrayList<>();
 

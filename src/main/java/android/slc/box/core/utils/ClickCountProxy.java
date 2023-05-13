@@ -1,7 +1,7 @@
 package android.slc.box.core.utils;
 
 public class ClickCountProxy {
-    public static final int DEF_VALID_INTERVAL = 1024;
+    public static final int DEF_VALID_INTERVAL = 512;
     public static final int DEF_EXECUTE_COUNT = 5;
     private int validInterval = DEF_VALID_INTERVAL;
     private int executeCount = DEF_EXECUTE_COUNT;
@@ -42,9 +42,9 @@ public class ClickCountProxy {
                 //启动
                 this.onExecuteListener.onExecute();
             }
-            return;
+        } else {
+            this.currentClickCount = 1;
         }
-        this.currentClickCount = 1;
         this.preCallTime = currentTime;
     }
 
