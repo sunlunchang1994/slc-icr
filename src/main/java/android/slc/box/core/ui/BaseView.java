@@ -117,7 +117,7 @@ public abstract class BaseView<VM extends BaseViewModel, WL extends WindowLaunch
     public void onDestroy() {
         //removeOnWindowsCloseListener(getViewLifeHandle());
         getViewModel().clear();
-        //this.windowLauncher = null;
+        getWindowLauncher().destroyLauncher();
         this.appVm = null;
         LOG.info("View.onDestroy");
     }

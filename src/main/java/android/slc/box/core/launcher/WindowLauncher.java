@@ -286,4 +286,9 @@ public interface WindowLauncher<T extends Window> {
     <ViewType extends FxmlView<? extends ViewModelType>, ViewModelType extends ViewModel> ViewTuple<ViewType, ViewModelType> createViewTuple(Class<ViewType> viewClass,
                                                                                                                                              Collection<Scope> scopes);
 
+    /**
+     * 销毁
+     */
+    default void destroyLauncher() {
+    }
 }

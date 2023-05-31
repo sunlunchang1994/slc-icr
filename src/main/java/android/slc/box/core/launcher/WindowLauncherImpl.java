@@ -25,6 +25,17 @@ public abstract class WindowLauncherImpl<T extends Window> implements WindowLaun
     private final List<String> stylesheets;
     private final Bundle bundle;
     private final EventPlusHandler onCloseEventHandler;
+    private final ChangeListener<EventHandler<WindowEvent>> onCloseRequestProperty = new ChangeListener<EventHandler<WindowEvent>>() {
+        @Override
+        public void changed(ObservableValue<? extends EventHandler<WindowEvent>> observable, EventHandler<WindowEvent> oldValue, EventHandler<WindowEvent> newValue) {
+            if (newValue == onCloseEventHandler) {
+                return;
+            }
+            if (oldValue == onCloseEventHandler) {
+                requireWindow().setOnCloseRequest(onCloseEventHandler);
+            }
+        }
+    };
 
     public WindowLauncherImpl(T window, List<String> stylesheets, Bundle bundle) {
         this.window = window;
@@ -32,17 +43,7 @@ public abstract class WindowLauncherImpl<T extends Window> implements WindowLaun
         this.bundle = bundle;
         this.onCloseEventHandler = WindowUtils.getOnWindowCloseRequest(this.getWindow());
         if (this.onCloseEventHandler != null) {
-            requireWindow().onCloseRequestProperty().addListener(new ChangeListener<EventHandler<WindowEvent>>() {
-                @Override
-                public void changed(ObservableValue<? extends EventHandler<WindowEvent>> observable, EventHandler<WindowEvent> oldValue, EventHandler<WindowEvent> newValue) {
-                    if (newValue == onCloseEventHandler) {
-                        return;
-                    }
-                    if (oldValue == onCloseEventHandler) {
-                        requireWindow().setOnCloseRequest(onCloseEventHandler);
-                    }
-                }
-            });
+            requireWindow().onCloseRequestProperty().addListener(onCloseRequestProperty);
         }
     }
 
@@ -125,4 +126,10 @@ public abstract class WindowLauncherImpl<T extends Window> implements WindowLaun
         return scopeList;
     }
 
+    @Override
+    public void destroyLauncher() {
+        if (this.onCloseEventHandler != null) {
+            requireWindow().onCloseRequestProperty().removeListener(onCloseRequestProperty);
+        }
+    }
 }
