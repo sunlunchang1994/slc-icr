@@ -69,14 +69,14 @@ public class LoadMoreDataFormat3 {
                                                            List<H> headList,
                                                            @NonNull List<D> sourceList,
                                                            boolean isLastPage) {
-        if (offset == 1) {
+        if (offsetEqualsBaseOffset()) {
             targetList.clear();
             if (headList != null) {
                 targetList.addAll(headList);
             }
         }
         targetList.addAll(sourceList);
-        if (offset == 1) {
+        if (offsetEqualsBaseOffset()) {
             if (loadModelCallback != null) {
                 loadModelCallback.refresh(targetList);
             }
@@ -125,7 +125,7 @@ public class LoadMoreDataFormat3 {
      * 刷新，做清除数据操作
      */
     public void refresh() {
-        offset = 1;
+        offset = getBaseOffset();
         canLoadMoreEnd = false;
         canRefresh = false;
         if (loadModelCallback != null) {
