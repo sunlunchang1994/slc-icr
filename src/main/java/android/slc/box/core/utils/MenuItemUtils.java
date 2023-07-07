@@ -23,6 +23,7 @@ public class MenuItemUtils {
     }
 
     public static void setItem(ObservableList<MenuItem> srcMenuItemList, List<MenuItem> menuItemList) {
+        srcMenuItemList.clear();
         packingUserData(srcMenuItemList, menuItemList);
         srcMenuItemList.setAll(menuItemList);
     }
