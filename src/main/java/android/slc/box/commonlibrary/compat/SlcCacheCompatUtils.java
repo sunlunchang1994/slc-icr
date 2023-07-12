@@ -54,16 +54,16 @@ public class SlcCacheCompatUtils {
         return GsonUtils.fromJson(cacheMemoryUtils.get(key, "[]"), GsonUtils.getListType(classType));
     }
 
-    public static <T> Map<Serializable, T> getMap(CacheDoubleUtils cacheDoubleUtils, String key, Class<T> classType) {
-        return GsonUtils.fromJson(cacheDoubleUtils.getString(key, "{}"), GsonUtils.getMapType(Serializable.class, classType));
+    public static <T> Map<Object, T> getMap(CacheDoubleUtils cacheDoubleUtils, String key, Class<T> classType) {
+        return GsonUtils.fromJson(cacheDoubleUtils.getString(key, "{}"), GsonUtils.getMapType(Object.class, classType));
     }
 
-    public static <T> Map<Serializable, T> getMap(CacheDiskUtils cacheDiskUtils, String key, Class<T> classType) {
-        return GsonUtils.fromJson(cacheDiskUtils.getString(key, "{}"), GsonUtils.getMapType(Serializable.class, classType));
+    public static <T> Map<Object, T> getMap(CacheDiskUtils cacheDiskUtils, String key, Class<T> classType) {
+        return GsonUtils.fromJson(cacheDiskUtils.getString(key, "{}"), GsonUtils.getMapType(Object.class, classType));
     }
 
-    public static <T> Map<Serializable, T> getMap(CacheMemoryUtils cacheMemoryUtils, String key, Class<T> classType) {
-        return GsonUtils.fromJson(cacheMemoryUtils.get(key, "{}"), GsonUtils.getMapType(Serializable.class, classType));
+    public static <T> Map<Object, T> getMap(CacheMemoryUtils cacheMemoryUtils, String key, Class<T> classType) {
+        return GsonUtils.fromJson(cacheMemoryUtils.get(key, "{}"), GsonUtils.getMapType(Object.class, classType));
     }
 
     public static <T> T getObj(CacheDoubleUtils cacheDoubleUtils, String key, Class<T> classType) {
