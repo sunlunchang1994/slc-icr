@@ -22,7 +22,7 @@ public final class SlcFileUtils {
     //TODO 后加
     public static final String TIME_FORMAT = "_yyyyMMdd_HHmmss";
 
-    public static String getTimeFormatName(String timeFormatHeader) {
+    public static String newFileNameByTime(String timeFormatHeader) {
         final Date date = new Date(System.currentTimeMillis());
         //必须要加上单引号
         final SimpleDateFormat dateFormat = new SimpleDateFormat("'" + timeFormatHeader + "'" + TIME_FORMAT,
@@ -35,8 +35,8 @@ public final class SlcFileUtils {
      * @param extension        后缀名
      * @return 返回时间格式化后的文件名
      */
-    public static String getFileNameByTime(String timeFormatHeader, String extension) {
-        return getTimeFormatName(timeFormatHeader) + "." + extension;
+    public static String newFileNameByTime(String timeFormatHeader, String extension) {
+        return newFileNameByTime(timeFormatHeader) + "." + extension;
     }
 
     public static String byte2FitMemorySize(final long byteNum) {
@@ -81,7 +81,7 @@ public final class SlcFileUtils {
      */
     public static String getFileNameByUnknownPath(String path) {
         if (StringUtils.isEmpty(path)) {
-            return getTimeFormatName("SLC_");
+            return newFileNameByTime("SLC_");
         }
         int lastSetIndex = path.lastIndexOf(File.separator);
         if (lastSetIndex == -1) {

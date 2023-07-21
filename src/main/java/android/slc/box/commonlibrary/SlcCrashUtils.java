@@ -104,7 +104,7 @@ public final class SlcCrashUtils {
         final OnNotifyUncaughtExceptionListener onNotifyUncaughtExceptionListener = new OnNotifyUncaughtExceptionListener() {
             @Override
             public void onNotifyUncaughtException(Throwable e) {
-                final String crashFile = dirPath + SlcFileUtils.getFileNameByTime("CrashLog_", ".txt");
+                final String crashFile = dirPath + SlcFileUtils.newFileNameByTime("CrashLog_", ".txt");
                 FileUtil.appendString(formatCrashInfo, crashFile, CharsetUtil.CHARSET_UTF_8);
                 if (DEFAULT_UNCAUGHT_EXCEPTION_HANDLER != null) {
                     DEFAULT_UNCAUGHT_EXCEPTION_HANDLER.uncaughtException(t, e);
