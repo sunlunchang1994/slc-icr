@@ -17,7 +17,7 @@ import java.util.Locale;
  *     desc  : utils about file
  * </pre>
  */
-public final class SlcFileCompatUtils {
+public final class SlcFileUtils {
 
     //TODO 后加
     public static final String TIME_FORMAT = "_yyyyMMdd_HHmmss";

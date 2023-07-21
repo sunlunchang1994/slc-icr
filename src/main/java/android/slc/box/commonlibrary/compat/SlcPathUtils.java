@@ -9,7 +9,7 @@ import java.io.File;
  * @author slc
  * @date 2022/09/19 下午 6:41
  */
-public class SlcPathCompatUtils {
+public class SlcPathUtils {
 
     private static String ROOT_DIR = System.getProperty("user.dir");
     private static String BASE_DIR = "data";

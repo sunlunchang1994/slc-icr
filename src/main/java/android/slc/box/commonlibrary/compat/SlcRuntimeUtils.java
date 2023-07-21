@@ -13,7 +13,7 @@ import java.util.List;
  * SlcRuntimeCompatUtils 完善
  * [cmd] 命令,window记得要使用cmd /c开头,如cmd /c ipconfig
  */
-public class SlcRuntimeCompatUtils {
+public class SlcRuntimeUtils {
     /**
      * 执行系统命令，使用系统默认编码
      *

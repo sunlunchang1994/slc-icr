@@ -1,6 +1,6 @@
 package android.slc.box.core.utils;
 
-import android.slc.box.commonlibrary.compat.SlcPathCompatUtils;
+import android.slc.box.commonlibrary.compat.SlcPathUtils;
 import cn.hutool.core.date.DatePattern;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.io.FileUtil;
@@ -36,7 +36,7 @@ public class ConsoleManager {
 
         @Override
         public void print(String s) {
-            FileUtil.appendUtf8String(s, new File(SlcPathCompatUtils.getAppCachePath(), DateUtil.format(new Date(), DatePattern.NORM_DATE_FORMAT)+".log"));
+            FileUtil.appendUtf8String(s, new File(SlcPathUtils.getAppCachePath(), DateUtil.format(new Date(), DatePattern.NORM_DATE_FORMAT)+".log"));
         }
     }
 

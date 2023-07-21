@@ -8,7 +8,7 @@ import java.util.UUID;
 /**
  * 字符串操作类
  */
-public class SlcStringCompatUtils {
+public class SlcStringUtils {
     /**
      * 如果一个string为空，则返回“--”
      *

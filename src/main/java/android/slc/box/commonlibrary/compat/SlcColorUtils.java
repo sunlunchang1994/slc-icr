@@ -3,7 +3,7 @@ package android.slc.box.commonlibrary.compat;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SlcColorCompatUtils {
+public class SlcColorUtils {
     public static final int[] COLOR_ARRAY_RGB = new int[]{0xFFFF0000, 0xFFFF00FF,
             0xFF0000FF, 0xFF00FFFF, 0xFF00FF00, 0xFFFFFF00/*,0xFFFF0000*/};
     public static final int[] COLOR_ARRAY_MD = new int[]{0xfff44336, 0xffE91E63, 0xff9C27B0, 0xff673AB7, 0xff3F51B5,
@@ -13,7 +13,7 @@ public class SlcColorCompatUtils {
             0xff2196F3, 0xff03A9F4, 0xff00BCD4, 0xff009688, 0xff4CAF50, 0xff8BC34A, 0xffCDDC39, 0xffFFEB3B, 0xffFFC107,
             0xffFF9800, 0xffFF5722, 0xff795548,/*0xff9E9E9E,*/0xff607D8B};
 
-    private SlcColorCompatUtils() {
+    private SlcColorUtils() {
     }
 
     /**

@@ -13,7 +13,7 @@ import java.util.List;
  * @Author: sunlunchang
  * @CreateDate: 2022/04/06 下午 2:08
  */
-public class SlcCollectionCompatUtils {
+public class SlcCollectionUtils {
     /**
      * Adds all elements in the iteration to the given collection.
      *

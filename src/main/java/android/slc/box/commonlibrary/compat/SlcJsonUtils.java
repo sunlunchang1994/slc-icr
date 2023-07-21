@@ -13,7 +13,7 @@ import cn.hutool.json.JSONObject;
  *     desc  : utils about json
  * </pre>
  */
-public final class SlcJsonCompatUtils {
+public final class SlcJsonUtils {
 
     private static final byte TYPE_BOOLEAN     = 0x00;
     private static final byte TYPE_INT         = 0x01;
@@ -23,7 +23,7 @@ public final class SlcJsonCompatUtils {
     private static final byte TYPE_JSON_OBJECT = 0x05;
     private static final byte TYPE_JSON_ARRAY  = 0x06;
 
-    private SlcJsonCompatUtils() {
+    private SlcJsonUtils() {
         throw new UnsupportedOperationException("u can't instantiate me...");
     }
 

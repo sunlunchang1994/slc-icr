@@ -7,7 +7,6 @@ import android.slc.box.commonlibrary.GsonUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.File;
-import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
@@ -15,7 +14,7 @@ import java.util.Map;
  * @author slc
  * @date 2022/09/19 下午 6:41
  */
-public class SlcCacheCompatUtils {
+public class SlcCacheUtils {
     /**
      * 获取缓存文件
      *
@@ -37,9 +36,9 @@ public class SlcCacheCompatUtils {
 
     public static String getCachePath(String cacheDirParent) {
         if (StringUtils.isEmpty(cacheDirParent)) {
-            return SlcPathCompatUtils.getAppCachePath();
+            return SlcPathUtils.getAppCachePath();
         }
-        return SlcPathCompatUtils.getRootDir() + File.separator + cacheDirParent + File.separator + "cache";
+        return SlcPathUtils.getRootDir() + File.separator + cacheDirParent + File.separator + "cache";
     }
 
     public static <T> List<T> getList(CacheDoubleUtils cacheDoubleUtils, String key, Class<T> classType) {

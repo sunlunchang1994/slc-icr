@@ -11,7 +11,7 @@ import java.util.Date;
  * 时间工具
  * 包括时间格式化等等工具
  */
-public class SlcTimeCompatUtils {
+public class SlcTimeUtils {
     public final static int VALUE_MINUTE_WITH_SECOND = 60;//1分钟/秒单位
     public final static int VALUE_MINUTE_WITH_MILLIS = 60 * 1000;//一分钟/毫秒单位
     public final static int VALUE_HOUR_WITH_MILLIS = VALUE_MINUTE_WITH_MILLIS * 60;

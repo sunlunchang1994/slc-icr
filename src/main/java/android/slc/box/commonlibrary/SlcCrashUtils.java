@@ -1,8 +1,8 @@
 package android.slc.box.commonlibrary;
 
 
-import android.slc.box.commonlibrary.compat.SlcFileCompatUtils;
-import android.slc.box.commonlibrary.compat.SlcPathCompatUtils;
+import android.slc.box.commonlibrary.compat.SlcFileUtils;
+import android.slc.box.commonlibrary.compat.SlcPathUtils;
 import cn.hutool.core.exceptions.ExceptionUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.CharsetUtil;
@@ -81,7 +81,7 @@ public final class SlcCrashUtils {
     public static void init(final String crashDirPath, final OnCrashListener onCrashListener) {
         String dirPath;
         if (StringUtils.isBlank(crashDirPath)) {
-            dirPath = SlcPathCompatUtils.getAppFileFilePath("crash");
+            dirPath = SlcPathUtils.getAppFileFilePath("crash");
             dirPath = dirPath.endsWith(FILE_SEP) ? dirPath : dirPath + FILE_SEP;
         } else {
             dirPath = crashDirPath.endsWith(FILE_SEP) ? crashDirPath : crashDirPath + FILE_SEP;
@@ -104,7 +104,7 @@ public final class SlcCrashUtils {
         final OnNotifyUncaughtExceptionListener onNotifyUncaughtExceptionListener = new OnNotifyUncaughtExceptionListener() {
             @Override
             public void onNotifyUncaughtException(Throwable e) {
-                final String crashFile = dirPath + SlcFileCompatUtils.getFileNameByTime("CrashLog_", ".txt");
+                final String crashFile = dirPath + SlcFileUtils.getFileNameByTime("CrashLog_", ".txt");
                 FileUtil.appendString(formatCrashInfo, crashFile, CharsetUtil.CHARSET_UTF_8);
                 if (DEFAULT_UNCAUGHT_EXCEPTION_HANDLER != null) {
                     DEFAULT_UNCAUGHT_EXCEPTION_HANDLER.uncaughtException(t, e);

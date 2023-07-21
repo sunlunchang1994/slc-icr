@@ -1,8 +1,7 @@
 package android.slc.box.or
 
-import android.slc.box.commonlibrary.compat.SlcPathCompatUtils
+import android.slc.box.commonlibrary.compat.SlcPathUtils
 import cn.hutool.core.io.FileUtil
-import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -52,10 +51,10 @@ class HttpDownloader(private val url: String, private val saveFilePath: String =
                         httpConnection.headerFields["Content-Disposition"].toString().substringAfter("filename=")
                             .replace("filename=", "").replace("]", "")
                     fileName = URLDecoder.decode(fileName, "utf-8")
-                    SlcPathCompatUtils.createAppCacheFile("file", fileName)
+                    SlcPathUtils.createAppCacheFile("file", fileName)
                 } else {
                     //使用默认名
-                    SlcPathCompatUtils.createAppCacheFile("file", defaultFileName)
+                    SlcPathUtils.createAppCacheFile("file", defaultFileName)
                 }
             } else {
                 FileUtil.file(saveFilePath)
