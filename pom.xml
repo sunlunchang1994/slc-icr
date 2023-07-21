@@ -6,7 +6,7 @@
 
     <groupId>android.slc</groupId>
     <artifactId>boxes</artifactId>
-    <version>17.0</version>
+    <version>17.30</version>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
