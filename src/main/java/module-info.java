@@ -28,7 +28,7 @@ module android.slc.box {
     requires com.google.gson;
     requires hutool.all;
     requires org.apache.commons.lang3;
-    requires commons.collections4;
+    requires org.apache.commons.collections4;
     requires java.naming;
     requires com.google.guice;
 
