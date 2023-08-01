@@ -13,9 +13,9 @@ public class StageLauncherConfigImpl implements StageLauncherConfig {
 
     @Override
     public void setStageParamsRunLast(@NotNull Stage currentStage) {
+        StageLauncherConfig.super.setStageParamsRunLast(currentStage);
         StageUtils.setWindowMinSizeFromViewUtils(currentStage);
         //StageUtils.setWindowMaxSizeFromViewUtils(currentStage);
         //currentStage.centerOnScreen();
     }
-
 }

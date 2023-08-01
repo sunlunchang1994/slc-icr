@@ -12,8 +12,7 @@ public interface StageLauncher extends WindowLauncher<Stage> {
 
     @Override
     default <ViewType extends FxmlView<? extends ViewModelType>, ViewModelType extends ViewModel> void launcherWindow(Stage targetWindow, Class<ViewType> viewClass, Bundle bundle, Scope... scopes) {
-        launcherWindow(targetWindow, viewClass, bundle, new StageLauncherConfig() {
-        }, scopes);
+        launcherWindow(targetWindow, viewClass, new StageLauncherConfigImpl(), bundle, scopes);
     }
 
     /**
@@ -29,7 +28,7 @@ public interface StageLauncher extends WindowLauncher<Stage> {
                                                                                                                       Class<ViewType> viewClass,
                                                                                                                       StageLauncherConfig stageLauncherConfig,
                                                                                                                       Scope... scopes) {
-        this.launcherWindow(targetWindow, viewClass, null, stageLauncherConfig, scopes);
+        this.launcherWindow(targetWindow, viewClass, stageLauncherConfig, null, scopes);
     }
 
     /**
@@ -44,8 +43,8 @@ public interface StageLauncher extends WindowLauncher<Stage> {
      */
     default <ViewType extends FxmlView<? extends ViewModelType>, ViewModelType extends ViewModel> void launcherWindow(Stage targetWindow,
                                                                                                                       Class<ViewType> viewClass,
-                                                                                                                      Bundle bundle,
                                                                                                                       StageLauncherConfig stageLauncherConfig,
+                                                                                                                      Bundle bundle,
                                                                                                                       Scope... scopes) {
         StageScope stageScope = StageScope.newInstance(getWindow(), targetWindow, stageLauncherConfig);
         Scope[] scopeArray = ArrayUtil.append(scopes, stageScope);
