@@ -31,6 +31,7 @@ module android.slc.box {
     requires org.apache.commons.collections4;
     requires java.naming;
     requires com.google.guice;
+    requires atlantafx.base;
 
     exports android.slc.box.anchors;
     exports android.slc.box.anchors.log;
