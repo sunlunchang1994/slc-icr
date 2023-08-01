@@ -21,7 +21,7 @@ public class EventPlusHandler implements EventHandler<WindowEvent> {
 
     /**
      * 添加窗口关闭监听
-     *
+     * 此处 synchronized 可以不要
      * @param eventPlusHandlerListener
      */
     public synchronized void addEventPlusHandlerListener(EventPlusHandlerListener eventPlusHandlerListener) {
@@ -34,7 +34,7 @@ public class EventPlusHandler implements EventHandler<WindowEvent> {
 
     /**
      * 移除窗口关闭监听
-     *
+     * 此处 synchronized 可以不要
      * @param eventPlusHandlerListener
      */
     public synchronized void removeEventPlusHandlerListener(EventPlusHandlerListener eventPlusHandlerListener) {
@@ -71,7 +71,6 @@ public class EventPlusHandler implements EventHandler<WindowEvent> {
                 eventPlusHandlerListener.handle(event);
             }
         }
-        //eventPlusHandlerListenerList.removeAll(waitRemovalList);
         for (AwaitEventPlusHandlerListener awaitEventPlusHandlerListener : awaitEventPlusHandlerListenerList) {
             switch (awaitEventPlusHandlerListener.awaitEventType) {
                 case ADD:
@@ -82,6 +81,8 @@ public class EventPlusHandler implements EventHandler<WindowEvent> {
                     break;
             }
         }
+        //遍历完清除
+        awaitEventPlusHandlerListenerList.clear();
         listenerTraverseSpecies = false;
     }
 
