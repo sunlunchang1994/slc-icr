@@ -1,13 +1,58 @@
 package android.slc.box.core.utils;
 
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.collection.ListUtil;
 import javafx.collections.ObservableList;
+import javafx.scene.control.Menu;
 import javafx.scene.control.MenuItem;
 
 import java.util.*;
 
 public class MenuItemUtils {
+
+    /**
+     * 移除事件
+     *
+     * @param menuList
+     */
+    public static void removeActionByMenu(List<Menu> menuList) {
+        removeActionByMenu(menuList, true);
+    }
+
+    /**
+     * 移除事件
+     *
+     * @param menuList
+     * @param containTree
+     */
+    public static void removeActionByMenu(List<Menu> menuList, boolean containTree) {
+        CollectionUtil.forEach(menuList, (CollUtil.Consumer<Menu>) (menu, i) -> removeActionByMenu(menu, containTree));
+    }
+
+    public static void removeActionByMenu(MenuItem menuItem) {
+        removeActionByMenu(menuItem, true);
+    }
+
+    /**
+     * 移除事件
+     *
+     * @param menuItem
+     * @param containTree
+     */
+    public static void removeActionByMenu(MenuItem menuItem, boolean containTree) {
+        if (menuItem != null) {
+            if (menuItem.getOnAction() != null) {
+                menuItem.setOnAction(null);
+            }
+            if (containTree && menuItem instanceof Menu) {
+                Menu menu = (Menu) menuItem;
+                menu.getItems().forEach(MenuItemUtils::removeActionByMenu);
+            }
+        }
+    }
+
+
     public static void setItem(ObservableList<MenuItem> srcMenuItemList, String[] itemNames) {
         setItem(srcMenuItemList, ListUtil.toList(itemNames));
     }

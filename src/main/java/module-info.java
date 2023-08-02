@@ -26,7 +26,7 @@ module android.slc.box {
     requires retrofit2.adapter.rxjava2;
     requires retrofit2.converter.gson;
     requires com.google.gson;
-    requires hutool.all;
+    requires cn.hutool;
     requires org.apache.commons.lang3;
     requires org.apache.commons.collections4;
     requires java.naming;
@@ -68,6 +68,11 @@ module android.slc.box {
     exports android.slc.box.mp.base.entity.i;
     exports android.slc.box.mp.picker.entity;
     exports android.slc.box.mp.picker.entity.i;
+    exports android.slc.box.db.core;
+    exports android.slc.box.db.entity;
+    exports android.slc.box.db.exception;
+    exports android.slc.box.db.service;
+    exports android.slc.box.db.service.impl;
 
     opens android.slc.box.core.ui;
     opens system;

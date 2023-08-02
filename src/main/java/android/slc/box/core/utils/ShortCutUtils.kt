@@ -2,8 +2,13 @@ package android.slc.box.core.utils
 
 import cn.hutool.core.io.FileUtil
 import cn.hutool.core.io.file.FileNameUtil
+import cn.hutool.core.util.StrUtil
+import cn.hutool.system.SystemUtil
+import org.apache.commons.lang3.StringUtils
+import org.apache.commons.lang3.SystemUtils
 import java.awt.SystemColor.desktop
 import java.io.File
+import java.util.*
 import javax.swing.filechooser.FileSystemView
 
 /**
@@ -20,7 +25,7 @@ object ShortCutUtils {
      * @param sourceFile 源文件
      */
     fun createShortCut(sourceFile: String, isCover: Boolean = true): File? {
-        if (!System.getProperties().getProperty("os.name").toUpperCase().contains("WINDOWS")) {
+        if (!SystemUtil.getOsInfo().isWindows) {
             println("当前系统不是window系统,无法创建快捷方式!!")
             return null
         }

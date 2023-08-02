@@ -32,7 +32,11 @@ public class VmBox {
         protectedViewModel.subscribe(messageName, observer);
     }
 
-    public void clear() {
+    final void clear() {
+        onCleared();
+    }
+
+    protected void onCleared(){
         publishXNotificationObserver.forEach(notificationObserver -> {
             if (notificationObserver != null) {
                 protectedViewModel.unsubscribe(notificationObserver);

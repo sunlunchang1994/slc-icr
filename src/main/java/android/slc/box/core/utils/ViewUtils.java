@@ -3,11 +3,13 @@ package android.slc.box.core.utils;
 import cn.hutool.core.collection.CollectionUtil;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
+import javafx.scene.control.ButtonBase;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.stage.Window;
 
 import java.awt.*;
+import java.util.function.Consumer;
 
 public class ViewUtils {
     public static final int MATCH_PARENT = -1;
@@ -163,6 +165,68 @@ public class ViewUtils {
         });
     }
 
+    /**
+     * 移除字节点
+     *
+     * @param node
+     */
+    public static void removeNode(Node node) {
+        removeNode(node, true);
+    }
+
+    /**
+     * 移除事件
+     *
+     * @param node
+     * @param removeAction
+     */
+    public static void removeNode(Node node, boolean removeAction) {
+        if (node != null && node.getParent() != null) {
+            if (removeAction) {
+                removeAction(node);
+            }
+            Pane pane = (Pane) node.getParent();
+            pane.getChildren().remove(node);
+        }
+    }
+
+    /**
+     * 移除事件
+     *
+     * @param node
+     */
+    public static void removeAction(Node node) {
+        if (node != null) {
+            if (node instanceof ButtonBase) {
+                ButtonBase button = (ButtonBase) node;
+                if (button.getOnAction() != null) {
+                    button.setOnAction(null);
+                }
+            } else if (node instanceof javafx.scene.control.TextField) {
+                javafx.scene.control.TextField menuItem = (javafx.scene.control.TextField) node;
+                if (menuItem.getOnAction() != null) {
+                    menuItem.setOnAction(null);
+                }
+            }
+        }
+    }
+
+    /**
+     * 根据父节点移除字节点所有事件
+     *
+     * @param pane
+     */
+    public static void removeActionByParent(Pane pane) {
+        if (pane != null) {
+            pane.getChildren().forEach(new Consumer<Node>() {
+                @Override
+                public void accept(Node node) {
+                    removeAction(node);
+                }
+            });
+        }
+    }
+
     public static DraggedWindow applyDragged(Node node) {
         DraggedWindow draggedWindow = new DraggedWindow(node);
         draggedWindow.applyDragged();
@@ -170,7 +234,7 @@ public class ViewUtils {
     }
 
     public static class DraggedWindow {
-        private Node node;
+        private final Node node;
         private Window window;
 
         private double x1;
