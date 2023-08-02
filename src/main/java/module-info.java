@@ -29,8 +29,6 @@ module android.slc.box {
     requires cn.hutool;
     requires org.apache.commons.lang3;
     requires org.apache.commons.collections4;
-    requires java.naming;
-    requires java.sql;
     requires com.google.guice;
     requires atlantafx.base;
 
