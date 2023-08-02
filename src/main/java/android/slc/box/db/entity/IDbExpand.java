@@ -5,7 +5,7 @@ package android.slc.box.db.entity;
  * @Author: sunlunchang
  * @CreateDate: 2021/8/13 14:46
  */
-public interface IExpand {
+public interface IDbExpand {
     public Integer getExpandInt1();
 
     public void setExpandInt1(Integer expandInt1);

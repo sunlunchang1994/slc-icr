@@ -1,7 +1,7 @@
 package android.slc.box.db.service;
 
 import android.slc.box.adapter.PageModel;
-import android.slc.box.db.entity.IBaseEntity;
+import android.slc.box.db.entity.IDbBase;
 import android.slc.box.db.entity.IDbEntity;
 import android.slc.box.db.exception.DbEntityServiceException;
 import cn.hutool.core.bean.BeanUtil;
@@ -387,14 +387,14 @@ public interface DbEntityMapper<T extends IDbEntity<? extends Serializable>> {
      * @param entity
      */
     default void checkEntity(T entity) {
-        if (entity instanceof IBaseEntity) {
-            IBaseEntity iBaseEntity = (IBaseEntity) entity;
-            if (iBaseEntity.get_createTime() == null) {
-                iBaseEntity.set_createTime(System.currentTimeMillis());
+        if (entity instanceof IDbBase) {
+            IDbBase iDbBase = (IDbBase) entity;
+            if (iDbBase.get_createTime() == null) {
+                iDbBase.set_createTime(System.currentTimeMillis());
             }
             Serializable idTemp = getId(entity);
             if (idTemp != null) {
-                iBaseEntity.set_updateTime(System.currentTimeMillis());
+                iDbBase.set_updateTime(System.currentTimeMillis());
             }
         }
     }

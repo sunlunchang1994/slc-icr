@@ -7,7 +7,7 @@ import java.io.Serializable;
  * @Author: sunlunchang
  * @CreateDate: 2021/8/13 13:54
  */
-public interface IBaseEntity extends Serializable {
+public interface IDbBase extends Serializable {
     Long get_createBy();
 
     void set_createBy(Long createBy);
@@ -32,11 +32,11 @@ public interface IBaseEntity extends Serializable {
 
     void set_remark(String remark);
 
-    default void fill2Target(IBaseEntity iBaseEntity) {
-        iBaseEntity.set_createBy(get_createBy());
-        iBaseEntity.set_createTime(get_createTime());
-        iBaseEntity.set_updateBy(get_updateBy());
-        iBaseEntity.set_updateTime(get_updateTime());
-        iBaseEntity.set_remark(get_remark());
+    default void fill2Target(IDbBase iDbBase) {
+        iDbBase.set_createBy(get_createBy());
+        iDbBase.set_createTime(get_createTime());
+        iDbBase.set_updateBy(get_updateBy());
+        iDbBase.set_updateTime(get_updateTime());
+        iDbBase.set_remark(get_remark());
     }
 }
