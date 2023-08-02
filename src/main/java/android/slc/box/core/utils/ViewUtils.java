@@ -168,44 +168,52 @@ public class ViewUtils {
     /**
      * 移除字节点
      *
-     * @param node
+     * @param nodes
      */
-    public static void removeNode(Node node) {
-        removeNode(node, true);
+    public static void removeNode(Node... nodes) {
+        removeNode(true, nodes);
     }
 
     /**
      * 移除事件
      *
-     * @param node
+     * @param nodes
      * @param removeAction
      */
-    public static void removeNode(Node node, boolean removeAction) {
-        if (node != null && node.getParent() != null) {
-            if (removeAction) {
-                removeAction(node);
+    public static void removeNode(boolean removeAction, Node... nodes) {
+        if (nodes != null) {
+            for (Node node : nodes) {
+                if (node != null && node.getParent() != null) {
+                    if (removeAction) {
+                        removeAction(node);
+                    }
+                    Pane pane = (Pane) node.getParent();
+                    pane.getChildren().remove(node);
+                }
             }
-            Pane pane = (Pane) node.getParent();
-            pane.getChildren().remove(node);
         }
     }
 
     /**
      * 移除事件
      *
-     * @param node
+     * @param
      */
-    public static void removeAction(Node node) {
-        if (node != null) {
-            if (node instanceof ButtonBase) {
-                ButtonBase button = (ButtonBase) node;
-                if (button.getOnAction() != null) {
-                    button.setOnAction(null);
-                }
-            } else if (node instanceof javafx.scene.control.TextField) {
-                javafx.scene.control.TextField menuItem = (javafx.scene.control.TextField) node;
-                if (menuItem.getOnAction() != null) {
-                    menuItem.setOnAction(null);
+    public static void removeAction(Node... nodes) {
+        if (nodes != null) {
+            for (Node node : nodes) {
+                if (node != null) {
+                    if (node instanceof ButtonBase) {
+                        ButtonBase button = (ButtonBase) node;
+                        if (button.getOnAction() != null) {
+                            button.setOnAction(null);
+                        }
+                    } else if (node instanceof javafx.scene.control.TextField) {
+                        javafx.scene.control.TextField menuItem = (javafx.scene.control.TextField) node;
+                        if (menuItem.getOnAction() != null) {
+                            menuItem.setOnAction(null);
+                        }
+                    }
                 }
             }
         }
@@ -214,16 +222,20 @@ public class ViewUtils {
     /**
      * 根据父节点移除字节点所有事件
      *
-     * @param pane
+     * @param panes
      */
-    public static void removeActionByParent(Pane pane) {
-        if (pane != null) {
-            pane.getChildren().forEach(new Consumer<Node>() {
-                @Override
-                public void accept(Node node) {
-                    removeAction(node);
+    public static void removeActionByParent(Pane... panes) {
+        if (panes != null) {
+            for (Pane pane : panes) {
+                if (pane != null) {
+                    pane.getChildren().forEach(new Consumer<Node>() {
+                        @Override
+                        public void accept(Node node) {
+                            removeAction(node);
+                        }
+                    });
                 }
-            });
+            }
         }
     }
 

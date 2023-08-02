@@ -1,6 +1,5 @@
 package android.slc.box.core.utils;
 
-import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.collection.ListUtil;
 import javafx.collections.ObservableList;
@@ -17,7 +16,7 @@ public class MenuItemUtils {
      * @param menuList
      */
     public static void removeActionByMenu(List<Menu> menuList) {
-        removeActionByMenu(menuList, true);
+        removeActionByMenu(true, menuList);
     }
 
     /**
@@ -26,28 +25,32 @@ public class MenuItemUtils {
      * @param menuList
      * @param containTree
      */
-    public static void removeActionByMenu(List<Menu> menuList, boolean containTree) {
-        CollectionUtil.forEach(menuList, (CollUtil.Consumer<Menu>) (menu, i) -> removeActionByMenu(menu, containTree));
+    public static void removeActionByMenu(boolean containTree, List<Menu> menuList) {
+        if (CollectionUtil.isNotEmpty(menuList)) {
+            removeActionByMenu(containTree, menuList.toArray(new Menu[0]));
+        }
     }
 
-    public static void removeActionByMenu(MenuItem menuItem) {
-        removeActionByMenu(menuItem, true);
+    public static void removeActionByMenu(MenuItem... menuItems) {
+        removeActionByMenu(true, menuItems);
     }
 
     /**
      * 移除事件
      *
-     * @param menuItem
+     * @param menuItems
      * @param containTree
      */
-    public static void removeActionByMenu(MenuItem menuItem, boolean containTree) {
-        if (menuItem != null) {
-            if (menuItem.getOnAction() != null) {
-                menuItem.setOnAction(null);
-            }
-            if (containTree && menuItem instanceof Menu) {
-                Menu menu = (Menu) menuItem;
-                menu.getItems().forEach(MenuItemUtils::removeActionByMenu);
+    public static void removeActionByMenu(boolean containTree, MenuItem... menuItems) {
+        if (menuItems != null) {
+            for (MenuItem menuItem : menuItems) {
+                if (menuItem.getOnAction() != null) {
+                    menuItem.setOnAction(null);
+                }
+                if (containTree && menuItem instanceof Menu) {
+                    Menu menu = (Menu) menuItem;
+                    menu.getItems().forEach(MenuItemUtils::removeActionByMenu);
+                }
             }
         }
     }
