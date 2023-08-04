@@ -25,7 +25,7 @@ public class DbEntityMapperImpl<T extends IDbEntity<? extends Serializable>> imp
     public String dbName;
     public String tableName;
     private final CacheDoubleUtils cacheDoubleUtils;
-    private final Map<String, T> dataMap = new DbLinkedHashMap<>();
+    private Map<String, T> dataMap;
     private final List<OnDbChangeListener<T>> onDbChangeListenerSet = new ArrayList<>();
 
     private Iterator<OnDbChangeListener<T>> getDbChangeListenerIterator() {
@@ -46,8 +46,13 @@ public class DbEntityMapperImpl<T extends IDbEntity<? extends Serializable>> imp
     }
 
     public Map<String, T> getAllPrivate() {
-        if (dataMap.isEmpty()) {
-            dataMap.putAll(SlcCacheUtils.getMap(this.cacheDoubleUtils, tableName, getThisEntityClass()));
+        if(dataMap==null){
+            synchronized (this){
+                if(dataMap==null){
+                    dataMap = new DbLinkedHashMap<>();
+                    dataMap.putAll(SlcCacheUtils.getMap(this.cacheDoubleUtils, tableName, getThisEntityClass()));
+                }
+            }
         }
         return dataMap;
     }
