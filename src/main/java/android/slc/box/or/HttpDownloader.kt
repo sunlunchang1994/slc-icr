@@ -63,7 +63,7 @@ class HttpDownloader(private val url: String, private val saveFilePath: String =
             val completeFileSize = httpConnection.contentLength
             val bufferArray = ByteArray(10 * 1024)
             val fos = file.outputStream()
-            var length: Int
+            var length : Int
             //开启计算下载速度的线程
             thread {
                 startCalculateSpeed()

@@ -38,19 +38,25 @@ public class SlcTimeUtils {
         return calendar.getTimeInMillis();
     }
 
+    /*--------------------------日期和LocalDate互转 start-----------------------------*/
+
     public static LocalDate milliseconds2LocalDate(long milliseconds) {
         Date date = new Date();
         date.setTime(milliseconds);
         return date2LocalDate(date);
     }
 
-    /*--------------------------日期和LocalDate互转 start-----------------------------*/
-
     public static LocalDate date2LocalDate(Date date) {
         if (date == null) {
             return null;
         }
         return date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+    }
+
+    public static LocalDateTime milliseconds2LocalDateTime(long milliseconds) {
+        Date date = new Date();
+        date.setTime(milliseconds);
+        return date2LocalDateTime(date);
     }
 
     public static LocalDateTime date2LocalDateTime(Date date) {
@@ -68,14 +74,14 @@ public class SlcTimeUtils {
         return Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
     }
 
-    public static long localDateTime2Millisecond(LocalDateTime localDateTime) {
-        //return localDateTime.atZone(ZoneId.of("Asia/Shanghai")).toInstant().getEpochSecond();
-        return localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
-    }
-
     public static long localDate2Millisecond(LocalDate localDate) {
         //return localDateTime.atZone(ZoneId.of("Asia/Shanghai")).toInstant().getEpochSecond();
         return localDate.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
+    }
+
+    public static long localDateTime2Millisecond(LocalDateTime localDateTime) {
+        //return localDateTime.atZone(ZoneId.of("Asia/Shanghai")).toInstant().getEpochSecond();
+        return localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
     }
 
     /**
