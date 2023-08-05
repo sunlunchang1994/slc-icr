@@ -49,12 +49,12 @@ class SearchComBoxWrapper<T>(private val comboBox: ComboBox<T>, private val sear
     private var lastSelectTime: Long = 0
 
     /**
-     * 密集事件缓冲时间
+     * 密集弹框事件缓冲时间
      */
     var densePopupHideBufferTime = DEF_DENSE_POPUP_HIDE_BUFFER_TIME
 
     /**
-     * 密集事件缓冲事件
+     * 密集选择事件缓冲事件
      */
     var denseSelectItemBufferTime = DEF_DENSE_SELECT_ITEM_BUFFER_TIME
 
@@ -64,7 +64,7 @@ class SearchComBoxWrapper<T>(private val comboBox: ComboBox<T>, private val sear
     private var textPropertyDataChangeListener = DataChangeListener<String> {
         Platform.runLater {
             //此处将筛选运行在事件之后，不然系统会报错
-            if (System.currentTimeMillis() - this.lastSelectTime > this.densePopupHideBufferTime) {
+            if (System.currentTimeMillis() - this.lastSelectTime > this.denseSelectItemBufferTime) {
                 //如果正在显示则筛选
                 if (this.comboBox.isShowing) {
                     val filterItems = filterItems()
@@ -80,7 +80,7 @@ class SearchComBoxWrapper<T>(private val comboBox: ComboBox<T>, private val sear
     private var editorMouseClickedEvent = EventHandler<MouseEvent> {
         if (this.comboBox.isShowing) {
             this.comboBox.hide()
-        } else if (System.currentTimeMillis() - this.lastHideTime > this.denseSelectItemBufferTime) {
+        } else if (System.currentTimeMillis() - this.lastHideTime > this.densePopupHideBufferTime) {
             //此处是为了防止在显示后点击输入框，popup自动消失后此处才监听到事件，此时已经识别为隐藏状态，又把输入框调用出来，防止此bug
             this.comboBox.show()
         }
@@ -93,9 +93,7 @@ class SearchComBoxWrapper<T>(private val comboBox: ComboBox<T>, private val sear
         this.lastSelectTime = System.currentTimeMillis()
         if (this.autoClearSearchText) {
             itValue?.let {
-                val valueText = searchConversion?.let { itSearchConversion ->
-                    itSearchConversion.invoke(itValue)
-                } ?: itValue.toString()
+                val valueText = searchConversion?.invoke(itValue) ?: itValue.toString()
                 this.comboBox.editor.text = valueText
             } ?: let {
                 this.comboBox.editor.text = ""
