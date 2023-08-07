@@ -64,9 +64,12 @@ class SearchComBoxWrapper<T>(private val comboBox: ComboBox<T>, private val sear
     private var textPropertyDataChangeListener = DataChangeListener<String> {
         Platform.runLater {
             //此处将筛选运行在事件之后，不然系统会报错
+            //Log.get().info("有变化事件")
             if (System.currentTimeMillis() - this.lastSelectTime > this.denseSelectItemBufferTime) {
+                //Log.get().info("有变化事件且符合时间")
                 //如果正在显示则筛选
                 if (this.comboBox.isShowing) {
+                    //Log.get().info("有变化事件且符合时间且是显示的")
                     val filterItems = filterItems()
                     this.comboBox.items.setAll(filterItems)
                 }
@@ -87,18 +90,19 @@ class SearchComBoxWrapper<T>(private val comboBox: ComboBox<T>, private val sear
     }
 
     /**
+     * 选项框焦点变化
+     */
+    private var focusedPropertyDataChangeListener = DataChangeListener<Boolean> {
+        if (!it && !comboBox.isShowing) {
+            applyValue2EditText()
+        }
+    }
+
+    /**
      * 值属性变化
      */
     private var valuePropertyDataChangeListener = DataChangeListener<T> { itValue ->
         this.lastSelectTime = System.currentTimeMillis()
-        if (this.autoClearSearchText) {
-            itValue?.let {
-                val valueText = searchConversion?.invoke(itValue) ?: itValue.toString()
-                this.comboBox.editor.text = valueText
-            } ?: let {
-                this.comboBox.editor.text = ""
-            }
-        }
     }
 
     /**
@@ -106,6 +110,7 @@ class SearchComBoxWrapper<T>(private val comboBox: ComboBox<T>, private val sear
      */
     private var showingPropertyDataChangeListener = DataChangeListener<Boolean> {
         if (it) {
+            //Log.get().info("框显示")
             this.comboBox.items.setAll(this.items)
             if (this.filterItemsInShow) {
                 Platform.runLater {
@@ -114,7 +119,9 @@ class SearchComBoxWrapper<T>(private val comboBox: ComboBox<T>, private val sear
                 }
             }
         } else {
+            //Log.get().info("框消失")
             this.lastHideTime = System.currentTimeMillis()
+            applyValue2EditText()
         }
     }
 
@@ -130,6 +137,8 @@ class SearchComBoxWrapper<T>(private val comboBox: ComboBox<T>, private val sear
         this.comboBox.editor.textProperty().addListener(textPropertyDataChangeListener)
         //添加输入框点击事件监听
         this.comboBox.editor.addEventFilter(MouseEvent.MOUSE_CLICKED, editorMouseClickedEvent)
+        //添加输入框点击事件监听
+        this.comboBox.editor.focusedProperty().addListener(focusedPropertyDataChangeListener)
         //值变化监听
         this.comboBox.valueProperty().addListener(valuePropertyDataChangeListener)
         //添加显示状态监听
@@ -148,10 +157,31 @@ class SearchComBoxWrapper<T>(private val comboBox: ComboBox<T>, private val sear
         this.comboBox.editor.textProperty().removeListener(textPropertyDataChangeListener)
         //添加输入框点击事件监听
         this.comboBox.editor.removeEventFilter(MouseEvent.MOUSE_CLICKED, editorMouseClickedEvent)
+        //添加输入框点击事件监听
+        this.comboBox.editor.focusedProperty().removeListener(focusedPropertyDataChangeListener)
         //值变化监听
         this.comboBox.valueProperty().removeListener(valuePropertyDataChangeListener)
         //添加显示状态监听
         this.comboBox.showingProperty().removeListener(showingPropertyDataChangeListener)
+    }
+
+    /**
+     * 应用值附加到输入框上
+     */
+    private fun applyValue2EditText() {
+        //Log.get().info("应用选项值到输入框——尝试")
+        if (this.autoClearSearchText) {
+            //Log.get().info("应用选项值到输入框")
+            this.lastSelectTime = System.currentTimeMillis()
+            this.comboBox.value?.let { itValue ->
+                //Log.get().info("应用选项值到输入框已渲染")
+                val valueText = searchConversion?.invoke(itValue) ?: itValue.toString()
+                this.comboBox.editor.text = valueText
+            } ?: let {
+                //Log.get().info("应用选项值到输入框滞空")
+                this.comboBox.editor.text = ""
+            }
+        }
     }
 
     /**
