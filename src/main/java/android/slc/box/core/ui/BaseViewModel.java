@@ -55,10 +55,10 @@ public class BaseViewModel extends ProtectedViewModelImpl implements SceneLifecy
      */
     protected final List<VmBox> vmBoxList = new ArrayList<>();
 
-    protected final NotificationObserver loadIntentScopeChangeListener = new NotificationObserver() {
+    protected final NotificationObserver loadIntentScopeNotification = new NotificationObserver() {
         @Override
         public void receivedNotification(String key, Object... payload) {
-            onLoadIntentScopeChange(key, payload);
+            onIntentScopeNotification(key, payload);
         }
 
     };
@@ -87,7 +87,7 @@ public class BaseViewModel extends ProtectedViewModelImpl implements SceneLifecy
         return this.intentScope;
     }
 
-    private void onLoadIntentScopeChange(String key, Object... payload) {
+    private void onIntentScopeNotification(String key, Object... payload) {
         if (IntentScope.EVENT_VIEW_RESULT.equals(key)) {
             onIntentResultView(SaxSysNotificationObserver2.getResultByView(payload));
         } else if (IntentScope.EVENT_LIST_REFRESH.equals(key)) {

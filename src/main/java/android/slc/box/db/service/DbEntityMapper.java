@@ -235,6 +235,11 @@ public interface DbEntityMapper<T extends IDbEntity<? extends Serializable>> {
         return BeanUtil.copyToList(dbEntityList,getThisEntityClass());
     }
 
+    default PageModel<T> selectByPage(int current, int size) {
+        List<T> dbEntityList = getAllList();
+        return PageModel.createPageModel(current, size, dbEntityList);
+    }
+
     default PageModel<T> selectByPage(int current, int size, @Nullable OnSelectConditionListener<T> onSelectConditionListener) {
         List<T> dbEntityList = select(onSelectConditionListener);
         return PageModel.createPageModel(current, size, dbEntityList);
