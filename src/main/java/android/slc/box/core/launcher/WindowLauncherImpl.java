@@ -106,7 +106,7 @@ public abstract class WindowLauncherImpl<T extends Window> implements WindowLaun
             scopeList.addAll(Arrays.asList(scopes));
             //查找是否存在IntentScope
             for (Scope scope : scopes) {
-                if (scope instanceof IntentScope) {
+                if (scope.getClass().equals(IntentScope.class)) {
                     //确保IntentScope数据
                     IntentScope intentScope = (IntentScope) scope;
                     if (intentScope.getStylesheets() == null) {
@@ -115,6 +115,10 @@ public abstract class WindowLauncherImpl<T extends Window> implements WindowLaun
                     isContainIntentScope = true;
                     break;
                 }
+                //不用instanceof，不准确，需要排出子类
+                /*if (scope instanceof IntentScope) {
+
+                }*/
             }
         }
         if (!isContainIntentScope) {
