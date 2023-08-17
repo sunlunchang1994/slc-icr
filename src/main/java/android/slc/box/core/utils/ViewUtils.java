@@ -105,6 +105,7 @@ public class ViewUtils {
      * @param node
      * @param gone
      */
+    @Deprecated
     public static void setGone(Node node, boolean gone) {
         setInvisible(node, gone);
         node.setManaged(!gone);
@@ -116,8 +117,30 @@ public class ViewUtils {
      * @param node
      * @param invisible
      */
+    @Deprecated
     public static void setInvisible(Node node, boolean invisible) {
         node.setVisible(!invisible);
+    }
+
+    /**
+     * 设置显示
+     *
+     * @param node
+     * @param visible
+     */
+    public static void setVisible(Node node, boolean visible) {
+        setVisible(node, visible, visible);
+    }
+
+    /**
+     * 设置显示
+     *
+     * @param node
+     * @param visible
+     */
+    public static void setVisible(Node node, boolean visible, boolean managed) {
+        node.setVisible(visible);
+        node.setManaged(managed);
     }
 
     /**
