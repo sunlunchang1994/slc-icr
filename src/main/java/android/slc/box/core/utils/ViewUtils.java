@@ -6,6 +6,7 @@ import javafx.scene.Node;
 import javafx.scene.control.ButtonBase;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Region;
 import javafx.stage.Window;
 
 import java.awt.*;
@@ -87,6 +88,38 @@ public class ViewUtils {
         return screenSize.getHeight();
     }
 
+    /**
+     * 固定大小
+     * @param node
+     * @param width
+     * @param height
+     */
+    public static void fixedSize(Region node, double width, double height){
+        fixedWidth(node,width);
+        fixedHeight(node,height);
+    }
+
+    /**
+     * 固定大小
+     * @param node
+     * @param width
+     */
+    public static void fixedWidth(Region node, double width){
+        node.setMinWidth(width);
+        node.setMaxWidth(width);
+        node.setPrefWidth(width);
+    }
+
+    /**
+     * 固定大小
+     * @param node
+     * @param height
+     */
+    public static void fixedHeight(Region node, double height){
+        node.setMinHeight(height);
+        node.setMaxHeight(height);
+        node.setPrefHeight(height);
+    }
     /**
      * 失去焦点
      *
