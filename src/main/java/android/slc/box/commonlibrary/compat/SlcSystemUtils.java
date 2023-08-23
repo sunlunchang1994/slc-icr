@@ -7,17 +7,20 @@ import cn.hutool.core.io.resource.Resource;
 import cn.hutool.core.io.resource.ResourceUtil;
 import cn.hutool.core.util.URLUtil;
 import io.reactivex.Single;
+import io.reactivex.disposables.Disposable;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.TimeUnit;
 
 public class SlcSystemUtils {
+    private static Disposable currentGcDisposable;
 
     public static void tryGc() {
         tryGc(0);
     }
 
     public static void tryGc(long delayed) {
+        stopCurrentGc();
         if (delayed <= 0) {
             System.gc();
             return;
@@ -25,11 +28,31 @@ public class SlcSystemUtils {
         Single.timer(delayed, TimeUnit.MILLISECONDS).compose(SlcRxJavaUtils.applyOsAndroidSchedulers())
                 .subscribe(new SimpleSingleObserver<Long>() {
                     @Override
+                    public void onSubscribe(@NotNull Disposable d) {
+                        super.onSubscribe(d);
+                        SlcSystemUtils.currentGcDisposable = d;
+                    }
+
+                    @Override
                     public void onSuccess(@NotNull Long aLong) {
                         super.onSuccess(aLong);
                         System.gc();
+                        SlcSystemUtils.currentGcDisposable = null;
+                    }
+
+                    @Override
+                    public void onError(@NotNull Throwable e) {
+                        super.onError(e);
+                        SlcSystemUtils.currentGcDisposable = null;
                     }
                 });
+    }
+
+    private static void stopCurrentGc() {
+        if (currentGcDisposable != null && !currentGcDisposable.isDisposed()) {
+            currentGcDisposable.dispose();
+            currentGcDisposable = null;
+        }
     }
 
     /**
