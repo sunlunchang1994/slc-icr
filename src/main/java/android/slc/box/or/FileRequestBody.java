@@ -3,7 +3,6 @@ package android.slc.box.or;
 import io.reactivex.rxjava3.annotations.NonNull;
 import okhttp3.MediaType;
 import okhttp3.RequestBody;
-import okio.BufferedSink;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -52,7 +51,7 @@ public class FileRequestBody extends RequestBody {
     }
 
     @Override
-    public void writeTo(@NonNull BufferedSink sink) throws IOException {
+    public void writeTo(@NonNull okio.BufferedSink sink) throws IOException {
         byte[] buffer = new byte[1024];
         FileInputStream in = new FileInputStream(mFile);
         long bytesWritten = 0;
