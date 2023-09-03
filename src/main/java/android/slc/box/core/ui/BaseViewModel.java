@@ -72,7 +72,7 @@ public class BaseViewModel extends ProtectedViewModelImpl implements SceneLifecy
         this.rxLifecycleDelegate.onCreate();
         this.straightManDestroyType = this.setStraightManDestroyType();
         //
-        LOG.debug("ViewModel.initialize");
+        LOG.info("ViewModel.initialize");
     }
 
     public boolean setStraightManDestroyType() {
@@ -193,12 +193,12 @@ public class BaseViewModel extends ProtectedViewModelImpl implements SceneLifecy
     final void clear() {
         this.cleared = true;
         this.rxLifecycleDelegate.onDestroy();
-        for (VmBox vmBox : vmBoxList) {
+        for (VmBox vmBox : this.vmBoxList) {
             if (vmBox != null) {
                 vmBox.clear();
             }
         }
-        vmBoxList.clear();
+        this.vmBoxList.clear();
         onCleared();
     }
 
