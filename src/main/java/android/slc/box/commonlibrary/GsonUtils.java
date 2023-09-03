@@ -3,7 +3,7 @@ package android.slc.box.commonlibrary;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
-import io.reactivex.annotations.NonNull;
+import io.reactivex.rxjava3.annotations.NonNull;
 
 import java.io.Reader;
 import java.lang.reflect.Type;

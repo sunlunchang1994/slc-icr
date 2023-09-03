@@ -1,10 +1,10 @@
 package android.slc.box.rxlifecycle;
 
-import com.trello.rxlifecycle3.LifecycleTransformer;
-import com.trello.rxlifecycle3.RxLifecycle;
-import io.reactivex.Observable;
-import io.reactivex.annotations.NonNull;
-import io.reactivex.subjects.BehaviorSubject;
+import com.trello.rxlifecycle4.LifecycleTransformer;
+import com.trello.rxlifecycle4.RxLifecycle;
+import io.reactivex.rxjava3.annotations.NonNull;
+import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.subjects.BehaviorSubject;
 
 /**
  * @author slc

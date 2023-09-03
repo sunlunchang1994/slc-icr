@@ -1,7 +1,7 @@
 package android.slc.box.rxlifecycle;
 
-import com.trello.rxlifecycle3.LifecycleProvider;
-import io.reactivex.subjects.BehaviorSubject;
+import com.trello.rxlifecycle4.LifecycleProvider;
+import io.reactivex.rxjava3.subjects.BehaviorSubject;
 
 /**
  * @author slc

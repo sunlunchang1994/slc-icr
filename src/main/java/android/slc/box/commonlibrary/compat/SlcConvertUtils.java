@@ -2,7 +2,7 @@ package android.slc.box.commonlibrary.compat;
 
 
 import android.slc.box.commonlibrary.GsonUtils;
-import io.reactivex.annotations.NonNull;
+import io.reactivex.rxjava3.annotations.NonNull;
 
 import java.lang.reflect.Type;
 import java.util.HashMap;

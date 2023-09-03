@@ -1,6 +1,6 @@
 package android.slc.box.core.virtual_android;
 
-import io.reactivex.annotations.Nullable;
+import io.reactivex.rxjava3.annotations.Nullable;
 
 import java.io.Serializable;
 import java.util.ArrayList;

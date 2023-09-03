@@ -1,7 +1,7 @@
 package android.slc.box.commonlibrary;
 
 
-import io.reactivex.annotations.NonNull;
+import io.reactivex.rxjava3.annotations.NonNull;
 
 /**
  * <pre>

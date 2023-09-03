@@ -8,7 +8,7 @@ import android.slc.box.rxlifecycle.RxLifecycleDelegateImp;
 import android.slc.box.rxlifecycle.vmbox.RxVmBox;
 import cn.hutool.log.Log;
 import cn.hutool.log.LogFactory;
-import com.trello.rxlifecycle3.LifecycleTransformer;
+import com.trello.rxlifecycle4.LifecycleTransformer;
 import de.saxsys.mvvmfx.InjectScope;
 import de.saxsys.mvvmfx.SceneLifecycle;
 

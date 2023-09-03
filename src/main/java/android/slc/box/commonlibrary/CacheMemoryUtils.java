@@ -3,7 +3,7 @@ package android.slc.box.commonlibrary;
 
 import android.slc.box.commonlibrary.constants.CacheConstants;
 import cn.hutool.cache.impl.LRUCache;
-import io.reactivex.annotations.NonNull;
+import io.reactivex.rxjava3.annotations.NonNull;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -94,7 +94,7 @@ public final class CacheMemoryUtils implements CacheConstants {
      */
     public void put(@NonNull final String key, final Object value, int saveTime) {
         if (value == null) return;
-        long dueTime = saveTime < 0 ? -1 : System.currentTimeMillis() + saveTime * 1000;
+        long dueTime = saveTime < 0 ? -1 : System.currentTimeMillis() + saveTime * 1000L;
         mMemoryCache.put(key, new CacheValue(dueTime, value));
     }
 

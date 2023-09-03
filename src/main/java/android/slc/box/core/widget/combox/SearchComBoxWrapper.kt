@@ -101,7 +101,7 @@ class SearchComBoxWrapper<T>(private val comboBox: ComboBox<T>, private val sear
     /**
      * 值属性变化
      */
-    private var valuePropertyDataChangeListener = DataChangeListener<T> { itValue ->
+    private var valuePropertyDataChangeListener = DataChangeListener<T> { _ ->
         this.lastSelectTime = System.currentTimeMillis()
     }
 

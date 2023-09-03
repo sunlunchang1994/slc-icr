@@ -15,16 +15,15 @@ module android.slc.box {
     requires javafx.web;
 
     requires de.saxsys.mvvmfx;
-    requires rxjavafx;
+    requires io.reactivex.rxjava3;
     requires rxlifecycle;
-    requires io.reactivex.rxjava2;
     requires org.reactivestreams;
     requires okio;
     requires okhttp3;
     requires okhttp3.logging;
     requires retrofit2;
-    requires retrofit2.adapter.rxjava2;
     requires retrofit2.converter.gson;
+    requires retrofit2.adapter.rxjava3;
     requires com.google.gson;
     requires cn.hutool;
     requires org.apache.commons.lang3;
@@ -75,6 +74,12 @@ module android.slc.box {
     exports android.slc.box.db.exception;
     exports android.slc.box.db.service;
     exports android.slc.box.db.service.impl;
+    exports android.slc.box.rxjavafx.schedulers;
+    exports android.slc.box.rxjavafx.observables;
+    exports android.slc.box.rxjavafx.observers;
+    exports android.slc.box.rxjavafx.sources;
+    exports android.slc.box.rxjavafx.subscriptions;
+    exports android.slc.box.rxjavafx.transformers;
 
     opens android.slc.box.core.ui;
     opens system;

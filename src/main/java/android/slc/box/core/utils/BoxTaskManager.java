@@ -1,15 +1,15 @@
 package android.slc.box.core.utils;
 
 import android.slc.box.rx.SlcRxJavaUtils;
+import android.slc.box.rxjavafx.schedulers.JavaFxScheduler;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.log.Log;
-import io.reactivex.Observable;
-import io.reactivex.ObservableEmitter;
-import io.reactivex.ObservableOnSubscribe;
-import io.reactivex.annotations.NonNull;
-import io.reactivex.functions.Function;
-import io.reactivex.rxjavafx.schedulers.JavaFxScheduler;
-import io.reactivex.schedulers.Schedulers;
+import io.reactivex.rxjava3.annotations.NonNull;
+import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.core.ObservableEmitter;
+import io.reactivex.rxjava3.core.ObservableOnSubscribe;
+import io.reactivex.rxjava3.functions.Function;
+import io.reactivex.rxjava3.schedulers.Schedulers;
 import org.apache.commons.collections4.IterableUtils;
 import org.jetbrains.annotations.NotNull;
 

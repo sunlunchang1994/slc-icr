@@ -1,6 +1,6 @@
 package android.slc.box.or;
 
-import io.reactivex.annotations.NonNull;
+import io.reactivex.rxjava3.annotations.NonNull;
 import okhttp3.MediaType;
 import okhttp3.RequestBody;
 import okio.BufferedSink;

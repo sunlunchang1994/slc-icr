@@ -2,7 +2,7 @@ package android.slc.box.rxlifecycle.vmbox;
 
 import android.slc.box.core.ui.VmBox;
 import android.slc.box.rxlifecycle.RxLifecycleDelegate;
-import com.trello.rxlifecycle3.LifecycleTransformer;
+import com.trello.rxlifecycle4.LifecycleTransformer;
 
 import java.lang.ref.WeakReference;
 

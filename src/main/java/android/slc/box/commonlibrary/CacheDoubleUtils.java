@@ -3,7 +3,7 @@ package android.slc.box.commonlibrary;
 import android.slc.box.commonlibrary.constants.CacheConstants;
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
-import io.reactivex.annotations.NonNull;
+import io.reactivex.rxjava3.annotations.NonNull;
 
 import java.io.Serializable;
 import java.util.HashMap;

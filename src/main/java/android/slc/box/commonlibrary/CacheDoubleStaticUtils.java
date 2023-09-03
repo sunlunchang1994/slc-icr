@@ -2,7 +2,7 @@ package android.slc.box.commonlibrary;
 
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
-import io.reactivex.annotations.NonNull;
+import io.reactivex.rxjava3.annotations.NonNull;
 
 import java.io.Serializable;
 

@@ -1,6 +1,6 @@
 package android.slc.box.adapter;
 
-import io.reactivex.annotations.NonNull;
+import io.reactivex.rxjava3.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;

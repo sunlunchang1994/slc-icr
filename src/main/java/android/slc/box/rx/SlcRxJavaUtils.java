@@ -1,10 +1,10 @@
 package android.slc.box.rx;
 
 
-import io.reactivex.*;
-import io.reactivex.annotations.NonNull;
-import io.reactivex.rxjavafx.schedulers.JavaFxScheduler;
-import io.reactivex.schedulers.Schedulers;
+import android.slc.box.rxjavafx.schedulers.JavaFxScheduler;
+import io.reactivex.rxjava3.annotations.NonNull;
+import io.reactivex.rxjava3.core.*;
+import io.reactivex.rxjava3.schedulers.Schedulers;
 import javafx.application.Platform;
 import org.reactivestreams.Publisher;
 
