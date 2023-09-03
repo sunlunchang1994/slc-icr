@@ -1,4 +1,4 @@
-package android.slc.box.core.utils;
+package android.slc.box.commonlibrary;
 
 /**
  * @author slc
