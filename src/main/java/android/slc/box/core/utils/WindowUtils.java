@@ -66,7 +66,7 @@ public class WindowUtils {
         }
         double windowHeight = window.getHeight();
         if (window.getScene() != null) {
-            double sceneHeight = window.getHeight();
+            double sceneHeight = window.getScene().getHeight();
             return windowHeight - sceneHeight;
         }
         return 0;
