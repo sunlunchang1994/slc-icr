@@ -2,6 +2,7 @@ package android.slc.box.core.ui;
 
 import android.slc.box.core.launcher.WindowLauncher;
 import android.slc.box.core.launcher.WindowLauncherBridge;
+import android.slc.box.core.utils.WindowUtils;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.log.Log;
 import cn.hutool.log.LogFactory;
@@ -91,7 +92,7 @@ public abstract class BaseView<VM extends BaseViewModel, WL extends WindowLaunch
 
     @Override
     public void onBindViewLater() {
-
+        WindowUtils.setGlobalTitleBarHeight(requireWindow());
     }
 
     @Override

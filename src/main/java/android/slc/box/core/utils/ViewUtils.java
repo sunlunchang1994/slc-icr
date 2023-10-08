@@ -18,6 +18,7 @@ public class ViewUtils {
     private static double APP_WINDOW_MIN_WIDTH = 1138;
     private static double App_WINDOW_MIN_HEIGHT = 640;
 
+
     public static void setAppWindowMinWidth(double appWindowMinWidth) {
         APP_WINDOW_MIN_WIDTH = appWindowMinWidth;
     }
@@ -90,21 +91,23 @@ public class ViewUtils {
 
     /**
      * 固定大小
+     *
      * @param node
      * @param width
      * @param height
      */
-    public static void fixedSize(Region node, double width, double height){
-        fixedWidth(node,width);
-        fixedHeight(node,height);
+    public static void fixedSize(Region node, double width, double height) {
+        fixedWidth(node, width);
+        fixedHeight(node, height);
     }
 
     /**
      * 固定大小
+     *
      * @param node
      * @param width
      */
-    public static void fixedWidth(Region node, double width){
+    public static void fixedWidth(Region node, double width) {
         node.setMinWidth(width);
         node.setMaxWidth(width);
         node.setPrefWidth(width);
@@ -112,14 +115,16 @@ public class ViewUtils {
 
     /**
      * 固定大小
+     *
      * @param node
      * @param height
      */
-    public static void fixedHeight(Region node, double height){
+    public static void fixedHeight(Region node, double height) {
         node.setMinHeight(height);
         node.setMaxHeight(height);
         node.setPrefHeight(height);
     }
+
     /**
      * 失去焦点
      *
