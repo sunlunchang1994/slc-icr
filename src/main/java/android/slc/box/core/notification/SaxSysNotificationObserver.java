@@ -1,6 +1,6 @@
 package android.slc.box.core.notification;
 
-public interface SaxSysNotificationObserver2<T> extends de.saxsys.mvvmfx.utils.notifications.NotificationObserver {
+public interface SaxSysNotificationObserver<T> extends de.saxsys.mvvmfx.utils.notifications.NotificationObserver {
     @Override
     default void receivedNotification(String key, Object... payload) {
         receivedNotificationPlus(key, getResultByView(payload));
@@ -8,8 +8,11 @@ public interface SaxSysNotificationObserver2<T> extends de.saxsys.mvvmfx.utils.n
 
     void receivedNotificationPlus(String key, T payload);
 
-
+    @SuppressWarnings("unchecked")
     static <T> T getResultByView(Object... payload) {
-        return (T) payload[0];
+        if (payload != null && payload.length > 0) {
+            return (T) payload[0];
+        }
+        return null;
     }
 }

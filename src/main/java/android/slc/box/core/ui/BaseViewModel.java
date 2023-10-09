@@ -1,7 +1,7 @@
 package android.slc.box.core.ui;
 
 import android.slc.box.core.notification.NotificationObserver;
-import android.slc.box.core.notification.SaxSysNotificationObserver2;
+import android.slc.box.core.notification.SaxSysNotificationObserver;
 import android.slc.box.core.scope.IntentScope;
 import android.slc.box.rxlifecycle.RxLifecycleDelegate;
 import android.slc.box.rxlifecycle.RxLifecycleDelegateImp;
@@ -89,9 +89,9 @@ public class BaseViewModel extends ProtectedViewModelImpl implements SceneLifecy
 
     private void onIntentScopeNotification(String key, Object... payload) {
         if (IntentScope.EVENT_VIEW_RESULT.equals(key)) {
-            onIntentResultView(SaxSysNotificationObserver2.getResultByView(payload));
+            onIntentResultView(SaxSysNotificationObserver.getResultByView(payload));
         } else if (IntentScope.EVENT_LIST_REFRESH.equals(key)) {
-            onIntentRefreshList(SaxSysNotificationObserver2.getResultByView(payload));
+            onIntentRefreshList(SaxSysNotificationObserver.getResultByView(payload));
         } else {
             onIntentEvent(key, payload);
         }

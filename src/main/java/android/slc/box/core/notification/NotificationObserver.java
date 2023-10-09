@@ -18,11 +18,21 @@ public interface NotificationObserver extends WrapDataChangeListener<Object[]>, 
         }
     }
 
+    /**
+     * 此处将不被调用，作废，已被此类的@changed()方法覆盖
+     * @param value
+     */
+    @Deprecated()
     @Override
     default void onChanged(Object[] value) {
 
     }
 
+    /**
+     * 确定次观察者传递的通知类型是实现自当前类
+     * @param notificationObserver
+     * @return
+     */
     static boolean ensureProtectedNotificationObserver(de.saxsys.mvvmfx.utils.notifications.NotificationObserver notificationObserver) {
         if (notificationObserver instanceof NotificationObserver) {
             return true;
@@ -30,7 +40,4 @@ public interface NotificationObserver extends WrapDataChangeListener<Object[]>, 
         throw new RuntimeException("请使用ProtectedViewModel.NotificationObserver");
     }
 
-    static <T> T getResultByView(Object... payload) {
-        return (T) payload[0];
-    }
 }

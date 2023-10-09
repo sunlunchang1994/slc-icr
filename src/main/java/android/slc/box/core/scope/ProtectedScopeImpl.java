@@ -9,6 +9,9 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
+/**
+ * 系统的事件通知中心造成内存泄漏，所有实现Scope的事件都将会受到影响，此类重写相关事件方法来实现时事件通知
+ */
 public class ProtectedScopeImpl implements Scope {
 
     private final Map<String, SimpleWrapObjectProperty<Object[]>> notificationHubs = new ConcurrentHashMap<>();
