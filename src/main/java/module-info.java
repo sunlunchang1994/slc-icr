@@ -16,7 +16,6 @@ module android.slc.box {
 
     requires de.saxsys.mvvmfx;
     requires io.reactivex.rxjava3;
-    requires rxlifecycle;
     requires org.reactivestreams;
     requires okio;
     requires okhttp3;
@@ -30,6 +29,8 @@ module android.slc.box {
     requires org.apache.commons.collections4;
     requires com.google.guice;
     requires atlantafx.base;
+    requires autodispose;
+    requires autodispose.lifecycle;
 
     exports android.slc.box.anchors;
     exports android.slc.box.anchors.log;
@@ -60,7 +61,6 @@ module android.slc.box {
     exports android.slc.box.rx;
     exports android.slc.box.or;
     exports android.slc.box.rxlifecycle;
-    exports android.slc.box.rxlifecycle.vmbox;
     exports android.slc.box.adapter;
     exports android.slc.box.attachment;
     exports android.slc.box.attachment.bean;

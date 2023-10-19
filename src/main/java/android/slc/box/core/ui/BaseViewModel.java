@@ -3,12 +3,11 @@ package android.slc.box.core.ui;
 import android.slc.box.core.notification.NotificationObserver;
 import android.slc.box.core.notification.SaxSysNotificationObserver;
 import android.slc.box.core.scope.IntentScope;
-import android.slc.box.rxlifecycle.RxLifecycleDelegate;
-import android.slc.box.rxlifecycle.RxLifecycleDelegateImp;
-import android.slc.box.rxlifecycle.vmbox.RxVmBox;
+import android.slc.box.rxlifecycle.SimpleLifecycleScopeProvider;
+import autodispose2.AutoDispose;
+import autodispose2.AutoDisposeConverter;
 import cn.hutool.log.Log;
 import cn.hutool.log.LogFactory;
-import com.trello.rxlifecycle4.LifecycleTransformer;
 import de.saxsys.mvvmfx.InjectScope;
 import de.saxsys.mvvmfx.SceneLifecycle;
 
@@ -48,7 +47,7 @@ public class BaseViewModel extends ProtectedViewModelImpl implements SceneLifecy
     /**
      * 生命周期代理
      */
-    private RxLifecycleDelegate rxLifecycleDelegate;
+    protected SimpleLifecycleScopeProvider lifecycleScopeProvider;
 
     /**
      * vmBox列表
@@ -68,8 +67,7 @@ public class BaseViewModel extends ProtectedViewModelImpl implements SceneLifecy
      */
     public final void initialize() {
         //创建RxJava
-        this.rxLifecycleDelegate = RxLifecycleDelegateImp.create();
-        this.rxLifecycleDelegate.onCreate();
+        this.lifecycleScopeProvider = SimpleLifecycleScopeProvider.createStart();
         this.straightManDestroyType = this.setStraightManDestroyType();
         //
         LOG.info("ViewModel.initialize");
@@ -115,23 +113,13 @@ public class BaseViewModel extends ProtectedViewModelImpl implements SceneLifecy
      * @param <T>
      * @return
      */
-    public final <T> LifecycleTransformer<T> bindToLifecycle() {
-        return getRxLifecycleDelegate().bindToLifecycle();
-    }
-
-    /**
-     * 获取RxJava生命周期代理
-     *
-     * @return
-     */
-    public final RxLifecycleDelegate getRxLifecycleDelegate() {
-        return this.rxLifecycleDelegate;
+    public <T> AutoDisposeConverter<T> bindToLifecycle() {
+        return AutoDispose.autoDisposable(lifecycleScopeProvider);
     }
 
     @Override
     public final void onViewAdded() {
         LOG.info("ViewModel.onViewAdded");
-        this.rxLifecycleDelegate.onResume();
         publish(EVENT_ON_VIEW_ADDED);
     }
 
@@ -149,10 +137,10 @@ public class BaseViewModel extends ProtectedViewModelImpl implements SceneLifecy
      * 不推荐调用
      * @param fromFrame
      */
+    @Deprecated
     protected final void onViewRemoved(boolean fromFrame) {
         try {
             LOG.info("ViewModel.onViewRemoved");
-            this.rxLifecycleDelegate.onPause();
             publish(EVENT_ON_VIEW_REMOVED);
             if (isStraightManDestroyType() || !fromFrame) {
                 publish(EVENT_ON_VIEW_DESTROY);
@@ -164,9 +152,7 @@ public class BaseViewModel extends ProtectedViewModelImpl implements SceneLifecy
 
     protected void registerVmBox(VmBox vmBox) {
         if (vmBox != null && !vmBoxList.contains(vmBox)) {
-            if (vmBox instanceof RxVmBox) {
-                ((RxVmBox) vmBox).setRxLifecycleDelegate(this.rxLifecycleDelegate);
-            }
+            vmBox.setRxLifecycleScopeProvider(this.lifecycleScopeProvider);
             vmBox.registerLiveEventFromVm(this);
             vmBoxList.add(vmBox);
         }
@@ -182,6 +168,16 @@ public class BaseViewModel extends ProtectedViewModelImpl implements SceneLifecy
      */
     protected void onCleared() {
         this.intentScope = null;
+        //销毁vmBox
+        for (VmBox vmBox : this.vmBoxList) {
+            if (vmBox != null) {
+                vmBox.clear();
+            }
+        }
+        this.vmBoxList.clear();
+        //销毁生命周期空间
+        this.lifecycleScopeProvider.stop();
+
         LOG.info("ViewModel.onCleared");
     }
 
@@ -191,13 +187,6 @@ public class BaseViewModel extends ProtectedViewModelImpl implements SceneLifecy
 
     final void clear() {
         this.cleared = true;
-        this.rxLifecycleDelegate.onDestroy();
-        for (VmBox vmBox : this.vmBoxList) {
-            if (vmBox != null) {
-                vmBox.clear();
-            }
-        }
-        this.vmBoxList.clear();
         onCleared();
     }
 

@@ -18,7 +18,7 @@
         <!--javaFx-->
         <openjfx.version>17.0.6</openjfx.version>
         <!--kotlin-->
-        <kotlin.version>1.7.21</kotlin.version>
+        <kotlin.version>1.9.10</kotlin.version>
         <gson.version>2.10.1</gson.version>
         <!--android 迁移过来-->
         <rxjava.version>3.1.7</rxjava.version>
@@ -26,7 +26,7 @@
         <retrofit.version>2.9.0</retrofit.version>
         <retrofit.converter-gson.version>2.9.0</retrofit.converter-gson.version>
         <retrofit.adapter-rxjava3.version>2.9.0</retrofit.adapter-rxjava3.version>
-        <retrofit.rx-lifecycle.version>4.0.2</retrofit.rx-lifecycle.version>
+        <autodispose.version>2.2.1</autodispose.version>
         <okio.version>3.5.0</okio.version>
         <!--这里只能用4.10.0的包会和Java17有冲突-->
         <okhttp.version>4.10.0</okhttp.version>
@@ -181,12 +181,18 @@
             <artifactId>logging-interceptor</artifactId>
             <version>${loggingInterceptor.version}</version>
         </dependency>
-        <!--rxlifecycle3-->
+        <!--autodispose-->
         <dependency>
-            <groupId>com.trello.rxlifecycle4</groupId>
-            <artifactId>rxlifecycle</artifactId>
-            <version>${retrofit.rx-lifecycle.version}</version>
+            <groupId>com.uber.autodispose2</groupId>
+            <artifactId>autodispose</artifactId>
+            <version>${autodispose.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.uber.autodispose2</groupId>
+            <artifactId>autodispose-lifecycle</artifactId>
+            <version>${autodispose.version}</version>
+        </dependency>
+
         <!--mvvmfx-->
         <dependency>
             <groupId>de.saxsys</groupId>
