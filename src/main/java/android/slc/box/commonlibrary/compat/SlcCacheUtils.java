@@ -4,6 +4,10 @@ import android.slc.box.commonlibrary.CacheDiskUtils;
 import android.slc.box.commonlibrary.CacheDoubleUtils;
 import android.slc.box.commonlibrary.CacheMemoryUtils;
 import android.slc.box.commonlibrary.GsonUtils;
+import android.slc.box.commonlibrary.compat.slc_cache.CacheExcludeField;
+import android.slc.box.commonlibrary.compat.slc_cache.CacheExclusionStrategy;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.File;
@@ -15,6 +19,17 @@ import java.util.Map;
  * @date 2022/09/19 下午 6:41
  */
 public class SlcCacheUtils {
+
+    public final static Gson slcCacheGson = new GsonBuilder()
+            .serializeNulls()
+            .disableHtmlEscaping()
+            .addSerializationExclusionStrategy(new CacheExclusionStrategy(CacheExcludeField.class))
+            .create();
+
+    public synchronized static Gson getSlcCacheGson() {
+        return slcCacheGson;
+    }
+
     /**
      * 获取缓存文件
      *
@@ -42,39 +57,39 @@ public class SlcCacheUtils {
     }
 
     public static <T> List<T> getList(CacheDoubleUtils cacheDoubleUtils, String key, Class<T> classType) {
-        return GsonUtils.fromJson(cacheDoubleUtils.getString(key, "[]"), GsonUtils.getListType(classType));
+        return GsonUtils.fromJson(getSlcCacheGson(), cacheDoubleUtils.getString(key, "[]"), GsonUtils.getListType(classType));
     }
 
     public static <T> List<T> getList(CacheDiskUtils cacheDiskUtils, String key, Class<T> classType) {
-        return GsonUtils.fromJson(cacheDiskUtils.getString(key, "[]"), GsonUtils.getListType(classType));
+        return GsonUtils.fromJson(getSlcCacheGson(), cacheDiskUtils.getString(key, "[]"), GsonUtils.getListType(classType));
     }
 
     public static <T> List<T> getList(CacheMemoryUtils cacheMemoryUtils, String key, Class<T> classType) {
-        return GsonUtils.fromJson(cacheMemoryUtils.get(key, "[]"), GsonUtils.getListType(classType));
+        return GsonUtils.fromJson(getSlcCacheGson(), cacheMemoryUtils.get(key, "[]"), GsonUtils.getListType(classType));
     }
 
     public static <T> Map<String, T> getMap(CacheDoubleUtils cacheDoubleUtils, String key, Class<T> classType) {
-        return GsonUtils.fromJson(cacheDoubleUtils.getString(key, "{}"), GsonUtils.getMapType(String.class, classType));
+        return GsonUtils.fromJson(getSlcCacheGson(), cacheDoubleUtils.getString(key, "{}"), GsonUtils.getMapType(String.class, classType));
     }
 
     public static <T> Map<String, T> getMap(CacheDiskUtils cacheDiskUtils, String key, Class<T> classType) {
-        return GsonUtils.fromJson(cacheDiskUtils.getString(key, "{}"), GsonUtils.getMapType(String.class, classType));
+        return GsonUtils.fromJson(getSlcCacheGson(), cacheDiskUtils.getString(key, "{}"), GsonUtils.getMapType(String.class, classType));
     }
 
     public static <T> Map<String, T> getMap(CacheMemoryUtils cacheMemoryUtils, String key, Class<T> classType) {
-        return GsonUtils.fromJson(cacheMemoryUtils.get(key, "{}"), GsonUtils.getMapType(String.class, classType));
+        return GsonUtils.fromJson(getSlcCacheGson(), cacheMemoryUtils.get(key, "{}"), GsonUtils.getMapType(String.class, classType));
     }
 
     public static <T> T getObj(CacheDoubleUtils cacheDoubleUtils, String key, Class<T> classType) {
-        return GsonUtils.fromJson(cacheDoubleUtils.getString(key, "{}"), classType);
+        return GsonUtils.fromJson(getSlcCacheGson(), cacheDoubleUtils.getString(key, "{}"), classType);
     }
 
     public static <T> T getObj(CacheDiskUtils cacheDiskUtils, String key, Class<T> classType) {
-        return GsonUtils.fromJson(cacheDiskUtils.getString(key, "{}"), classType);
+        return GsonUtils.fromJson(getSlcCacheGson(), cacheDiskUtils.getString(key, "{}"), classType);
     }
 
     public static <T> T getObj(CacheMemoryUtils cacheMemoryUtils, String key, Class<T> classType) {
-        return GsonUtils.fromJson(cacheMemoryUtils.get(key, "{}"), classType);
+        return GsonUtils.fromJson(getSlcCacheGson(), cacheMemoryUtils.get(key, "{}"), classType);
     }
 
     public static void saveData(CacheDoubleUtils cacheDoubleUtils, String key, Object data) {

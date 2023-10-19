@@ -17,7 +17,7 @@ import java.util.List;
 
 /**
  * 此处需要拿到窗口关闭事件监听，然后通过RxJava生命周期绑定来解除该节目的操作
- *
+ * 系统的事件通知中心造成内存泄漏，所有实现Scope的事件都将会受到影响，此类重写相关事件方法来实现时事件通知
  * @author slc
  * @date 2022/03/21 下午 1:42
  */
@@ -149,7 +149,6 @@ public class BaseViewModel extends ProtectedViewModelImpl implements SceneLifecy
      * 不推荐调用
      * @param fromFrame
      */
-    @Deprecated
     protected final void onViewRemoved(boolean fromFrame) {
         try {
             LOG.info("ViewModel.onViewRemoved");
