@@ -74,6 +74,7 @@ module android.slc.box {
     exports android.slc.box.db.exception;
     exports android.slc.box.db.service;
     exports android.slc.box.db.service.impl;
+    exports android.slc.box.db.sp;
     exports android.slc.box.rxjavafx.schedulers;
     exports android.slc.box.rxjavafx.observables;
     exports android.slc.box.rxjavafx.observers;
