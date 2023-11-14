@@ -59,8 +59,9 @@ module android.slc.box {
     exports android.slc.box.commonlibrary.compat;
     exports android.slc.box.commonlibrary.compat.slc_cache;
     exports android.slc.box.commonlibrary.constants;
-    exports android.slc.box.rx;
     exports android.slc.box.or;
+    exports android.slc.box.rx;
+    exports android.slc.box.rx.compat;
     exports android.slc.box.rxlifecycle;
     exports android.slc.box.adapter;
     exports android.slc.box.attachment;
