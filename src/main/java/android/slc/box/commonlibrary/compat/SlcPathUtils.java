@@ -60,15 +60,6 @@ public class SlcPathUtils {
         return FileUtil.file(FileUtil.file(getAppCachePath()), path);
     }
 
-    /**
-     * 获取模板文件
-     * @return
-     */
-    public static String getTemplatesPath() {
-        File bookPageTemp = FileUtil.mkdir(createAppCacheFile("templates").getAbsolutePath());
-        return bookPageTemp.getAbsolutePath();
-    }
-
     //*************************************  db  *************************//
     public static String getAppDbPath() {
         String appDbPath = getAppPath() + File.separator + "db";
@@ -99,6 +90,26 @@ public class SlcPathUtils {
 
     public static String getAppFileFilePath(String... path) {
         return createAppFileFile(path).getAbsolutePath();
+    }
+
+    //*************************************  templates  *************************//
+
+    /**
+     * 获取模板文件
+     *
+     * @return
+     */
+    public static String getTemplatesPath() {
+        File templatesFile = FileUtil.mkdir(createAppCacheFile("templates").getAbsolutePath());
+        return templatesFile.getAbsolutePath();
+    }
+
+    public static File createTemplatesFile(String... path) {
+        return FileUtil.file(FileUtil.file(getAppFilePath()), path);
+    }
+
+    public static String getAppTemplatesPath(String... path) {
+        return createTemplatesFile(path).getAbsolutePath();
     }
 
     /**
