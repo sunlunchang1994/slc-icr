@@ -15,6 +15,17 @@ public class SlcPathUtils {
     private static String ROOT_DIR = System.getProperty("user.dir");
     private static String BASE_DIR = "data";
 
+    public static void setTmpDir(String tmpdir) {
+        if (StringUtils.isEmpty(tmpdir)) {
+            throw new RuntimeException("tmpdir不能为空");
+        }
+        TMP_DIR = tmpdir;
+    }
+
+    public static String getTmpDir() {
+        return TMP_DIR;
+    }
+
     public static void setRootDir(String rootDir) {
         if (StringUtils.isEmpty(rootDir)) {
             throw new RuntimeException("rootDir不能为空");
