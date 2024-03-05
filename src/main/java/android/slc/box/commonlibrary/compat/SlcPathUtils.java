@@ -10,7 +10,8 @@ import java.io.File;
  * @date 2022/09/19 下午 6:41
  */
 public class SlcPathUtils {
-
+    //系统临时文件夹
+    private static String TMP_DIR = System.getProperty("java.io.tmpdir");
     private static String ROOT_DIR = System.getProperty("user.dir");
     private static String BASE_DIR = "data";
 
