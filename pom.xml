@@ -5,20 +5,15 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>android.slc</groupId>
-    <artifactId>boxes</artifactId>
-    <version>17.59</version>
+    <artifactId>utils</artifactId>
+    <version>1.0</version>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <jvm.target>17</jvm.target>
+        <jvm.target>1.8</jvm.target>
         <maven.compiler.source>${jvm.target}</maven.compiler.source>
         <maven.compiler.target>${jvm.target}</maven.compiler.target>
-        <javafx.maven.plugins.version>8.8.3</javafx.maven.plugins.version>
         <maven.version>3.8.0</maven.version>
-        <!--javaFx-->
-        <openjfx.version>17.0.6</openjfx.version>
-        <!--kotlin-->
-        <kotlin.version>1.9.10</kotlin.version>
         <gson.version>2.10.1</gson.version>
         <!--android 迁移过来-->
         <rxjava.version>3.1.7</rxjava.version>
@@ -41,60 +36,8 @@
         <oshi.version>6.4.0</oshi.version>
         <!--日志-->
         <logback.version>1.4.7</logback.version>
-
-        <!--mvvm-->
-        <mvvmfx.version>1.8.0</mvvmfx.version>
-        <guice.version>5.1.0</guice.version>
     </properties>
     <dependencies>
-        <!--JavaFx-->
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-base</artifactId>
-            <version>${openjfx.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-controls</artifactId>
-            <version>${openjfx.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-fxml</artifactId>
-            <version>${openjfx.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-graphics</artifactId>
-            <version>${openjfx.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-media</artifactId>
-            <version>${openjfx.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-swing</artifactId>
-            <version>${openjfx.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-web</artifactId>
-            <version>${openjfx.version}</version>
-        </dependency>
-        <!--kotlin-->
-        <dependency>
-            <groupId>org.jetbrains.kotlin</groupId>
-            <artifactId>kotlin-stdlib-jdk8</artifactId>
-            <version>${kotlin.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.jetbrains.kotlin</groupId>
-            <artifactId>kotlin-test</artifactId>
-            <version>${kotlin.version}</version>
-            <scope>test</scope>
-        </dependency>
         <!--gson-->
         <dependency>
             <groupId>com.google.code.gson</groupId>
@@ -107,11 +50,6 @@
             <artifactId>rxjava</artifactId>
             <version>${rxjava.version}</version>
         </dependency>
-        <!--<dependency>
-            <groupId>io.reactivex.rxjava2</groupId>
-            <artifactId>rxjavafx</artifactId>
-            <version>${rxjava.javafx.version}</version>
-        </dependency>-->
         <!--阿帕奇-->
         <dependency>
             <groupId>org.apache.commons</groupId>
@@ -137,79 +75,6 @@
             <version>${oshi.version}</version>
         </dependency>
 
-        <!--<dependency>
-            <groupId>ch.qos.logback</groupId>
-            <artifactId>logback-classic</artifactId>
-            <version>${logback.version}</version>
-        </dependency>-->
-
-        <!--retrofit2-->
-        <dependency>
-            <groupId>com.squareup.retrofit2</groupId>
-            <artifactId>retrofit</artifactId>
-            <version>${retrofit.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.squareup.retrofit2</groupId>
-            <artifactId>converter-gson</artifactId>
-            <version>${retrofit.converter-gson.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.squareup.retrofit2</groupId>
-            <artifactId>adapter-rxjava3</artifactId>
-            <version>${retrofit.adapter-rxjava3.version}</version>
-        </dependency>
-        <!--okhttp-->
-        <!--<dependency>
-            <groupId>com.squareup.okio</groupId>
-            <artifactId>okio</artifactId>
-            <version>${okio.version}</version>
-        </dependency>-->
-        <dependency>
-            <groupId>com.squareup.okhttp3</groupId>
-            <artifactId>okhttp</artifactId>
-            <version>${okhttp.version}</version>
-            <!--<exclusions>
-                <exclusion>
-                    <groupId>com.squareup.okio</groupId>
-                    <artifactId>okio</artifactId>
-                </exclusion>
-            </exclusions>-->
-        </dependency>
-        <dependency>
-            <groupId>com.squareup.okhttp3</groupId>
-            <artifactId>logging-interceptor</artifactId>
-            <version>${loggingInterceptor.version}</version>
-        </dependency>
-        <!--autodispose-->
-        <dependency>
-            <groupId>com.uber.autodispose2</groupId>
-            <artifactId>autodispose</artifactId>
-            <version>${autodispose.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.uber.autodispose2</groupId>
-            <artifactId>autodispose-lifecycle</artifactId>
-            <version>${autodispose.version}</version>
-        </dependency>
-
-        <!--mvvmfx-->
-        <dependency>
-            <groupId>de.saxsys</groupId>
-            <artifactId>mvvmfx</artifactId>
-            <version>${mvvmfx.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.google.inject</groupId>
-            <artifactId>guice</artifactId>
-            <version>${guice.version}</version>
-        </dependency>
-        <!--atlantafx主题-->
-        <dependency>
-            <groupId>io.github.mkpaz</groupId>
-            <artifactId>atlantafx-base</artifactId>
-            <version>2.0.1</version>
-        </dependency>
     </dependencies>
     <build>
         <resources>
@@ -218,55 +83,7 @@
             </resource>
         </resources>
         <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>${maven.version}</version>
-                <executions>
-                    <execution>
-                        <id>compile</id>
-                        <phase>compile</phase>
-                        <goals>
-                            <goal>compile</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>testCompile</id>
-                        <phase>test-compile</phase>
-                        <goals>
-                            <goal>testCompile</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <source>${jvm.target}</source>
-                    <target>${jvm.target}</target>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.jetbrains.kotlin</groupId>
-                <artifactId>kotlin-maven-plugin</artifactId>
-                <version>${kotlin.version}</version>
-                <executions>
-                    <execution>
-                        <id>compile</id>
-                        <phase>process-sources</phase>
-                        <goals>
-                            <goal>compile</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>test-compile</id>
-                        <phase>test-compile</phase>
-                        <goals>
-                            <goal>test-compile</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <jvmTarget>${jvm.target}</jvmTarget>
-                </configuration>
-            </plugin>
+
         </plugins>
     </build>
 </project>
