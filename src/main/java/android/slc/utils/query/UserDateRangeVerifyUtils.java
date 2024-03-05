@@ -1,11 +1,12 @@
 package android.slc.utils.query;
 
+import android.slc.utils.SlcUtilsConstants;
+import android.slc.utils.commonlibrary.compat.SlcTimeUtils;
+import android.slc.utils.query.entity.QUserDateRange;
+import cn.hutool.core.date.DatePattern;
+import cn.hutool.core.date.DateUnit;
+import cn.hutool.core.date.DateUtil;
 import org.apache.commons.lang3.StringUtils;
-import org.dromara.common.boxes.SlcBoxesConstants;
-import org.dromara.common.boxes.query.QUserDateRange;
-import org.dromara.common.core.exception.ServiceException;
-import org.dromara.common.core.utils.DateUtils;
-
 import java.text.ParseException;
 
 /**
@@ -22,7 +23,7 @@ public class UserDateRangeVerifyUtils {
      */
     public static void verify(QUserDateRange qUserDateRange) {
         if (qUserDateRange == null) {
-            throw new ServiceException("请选择查询条件");
+            throw new RuntimeException("请选择查询条件");
         }
     }
 
@@ -34,7 +35,7 @@ public class UserDateRangeVerifyUtils {
     public static void verifyTimeStart(QUserDateRange qUserDateRange) {
         verify(qUserDateRange);
         if (StringUtils.isEmpty(qUserDateRange.getTimeStart())) {
-            throw new ServiceException("请选择开始时间");
+            throw new RuntimeException("请选择开始时间");
         }
     }
 
@@ -47,7 +48,7 @@ public class UserDateRangeVerifyUtils {
     public static void verifyTimeEnd(QUserDateRange qUserDateRange) {
         verify(qUserDateRange);
         if (StringUtils.isEmpty(qUserDateRange.getTimeEnd())) {
-            throw new ServiceException("请选择结束时间");
+            throw new RuntimeException("请选择结束时间");
         }
     }
 
@@ -69,7 +70,7 @@ public class UserDateRangeVerifyUtils {
     public static void verifyUserStart(QUserDateRange qUserDateRange) {
         verify(qUserDateRange);
         if (qUserDateRange.getUserId() == null) {
-            throw new ServiceException("请选择用户");
+            throw new RuntimeException("请选择用户");
         }
         verifyTimeStart(qUserDateRange);
     }
@@ -82,7 +83,7 @@ public class UserDateRangeVerifyUtils {
     public static void verifyUserEnd(QUserDateRange qUserDateRange) {
         verify(qUserDateRange);
         if (qUserDateRange.getUserId() == null) {
-            throw new ServiceException("请选择用户");
+            throw new RuntimeException("请选择用户");
         }
         verifyTimeEnd(qUserDateRange);
     }
@@ -95,7 +96,7 @@ public class UserDateRangeVerifyUtils {
     public static void verifyUserTime(QUserDateRange qUserDateRange) {
         verify(qUserDateRange);
         if (qUserDateRange.getUserId() == null) {
-            throw new ServiceException("请选择用户");
+            throw new RuntimeException("请选择用户");
         }
         verifyTime(qUserDateRange);
     }
@@ -112,13 +113,13 @@ public class UserDateRangeVerifyUtils {
     public static void verifyYmdLicit(QUserDateRange qUserDateRange, String errorMsg) {
         verifyTime(qUserDateRange);
         try {
-            long timeStartM = DateUtils.parseDate(qUserDateRange.getTimeStart(), SlcBoxesConstants.DateParser.VALUE_TIME_PATTERN_BY_Y_D_COMMON).getTime();
-            long timeEndM = DateUtils.parseDate(qUserDateRange.getTimeEnd(), SlcBoxesConstants.DateParser.VALUE_TIME_PATTERN_BY_Y_D_COMMON).getTime();
+            long timeStartM = DateUtil.parse(qUserDateRange.getTimeStart(), DatePattern.NORM_DATE_PATTERN).getTime();
+            long timeEndM = DateUtil.parse(qUserDateRange.getTimeEnd(), DatePattern.NORM_DATE_PATTERN).getTime();
             if (timeStartM > timeEndM) {
-                throw new ServiceException(errorMsg);
+                throw new RuntimeException(errorMsg);
             }
-        } catch (ParseException e) {
-            throw new ServiceException("时间格式错误");
+        } catch (Exception e) {
+            throw new RuntimeException("时间格式错误");
         }
     }
 
@@ -128,19 +129,19 @@ public class UserDateRangeVerifyUtils {
      * @param qUserDateRange
      */
     public static void formatTime2Local(QUserDateRange qUserDateRange) {
-        formatTime2Local(qUserDateRange, SlcBoxesConstants.DateParser.VALUE_TIME_PATTERN_BY_Y_D_COMMON);
+        formatTime2Local(qUserDateRange, DatePattern.NORM_DATE_PATTERN);
     }
 
     public static void formatTime2Local(QUserDateRange qUserDateRange, String pattern) {
         try {
             if (StringUtils.isNotEmpty(qUserDateRange.getTimeStart())) {
-                qUserDateRange.setTimeStartByLocalDate(SlcTimeCompatUtils.date2LocalDate(DateUtils.parseDate(qUserDateRange.getTimeStart(), pattern)));
+                qUserDateRange.setTimeStartByLocalDate(SlcTimeUtils.date2LocalDate(DateUtil.parse(qUserDateRange.getTimeStart(), pattern)));
             }
             if (StringUtils.isNotEmpty(qUserDateRange.getTimeEnd())) {
-                qUserDateRange.setTimeEndByLocalDate(SlcTimeCompatUtils.date2LocalDate(DateUtils.parseDate(qUserDateRange.getTimeEnd(), pattern)));
+                qUserDateRange.setTimeEndByLocalDate(SlcTimeUtils.date2LocalDate(DateUtil.parse(qUserDateRange.getTimeEnd(), pattern)));
             }
-        } catch (ParseException e) {
-            throw new ServiceException("时间格式错误");
+        } catch (Exception e) {
+            throw new RuntimeException("时间格式错误");
         }
     }
 }

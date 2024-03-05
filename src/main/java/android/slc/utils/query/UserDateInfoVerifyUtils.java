@@ -1,7 +1,6 @@
 package android.slc.utils.query;
 
-import org.dromara.common.boxes.query.QUserDateInfo;
-import org.dromara.common.core.exception.ServiceException;
+import android.slc.utils.query.entity.QUserDateInfo;
 
 import java.time.LocalDate;
 
@@ -19,7 +18,7 @@ public class UserDateInfoVerifyUtils {
      */
     public static void verify(QUserDateInfo qUserDateInfo) {
         if (qUserDateInfo == null) {
-            throw new ServiceException("请选择查询条件");
+            throw new RuntimeException("请选择查询条件");
         }
     }
 
@@ -30,10 +29,10 @@ public class UserDateInfoVerifyUtils {
      */
     public static void verifyYm(QUserDateInfo qUserDateInfo) {
         if (qUserDateInfo.getYear() == null) {
-            throw new ServiceException("请选择年份");
+            throw new RuntimeException("请选择年份");
         }
         if (qUserDateInfo.getMonth() == null) {
-            throw new ServiceException("请选择月份");
+            throw new RuntimeException("请选择月份");
         }
     }
 
@@ -45,7 +44,7 @@ public class UserDateInfoVerifyUtils {
     public static void verifyYmd(QUserDateInfo qUserDateInfo) {
         verifyYm(qUserDateInfo);
         if (qUserDateInfo.getDay() == null) {
-            throw new ServiceException("请选择日期");
+            throw new RuntimeException("请选择日期");
         }
     }
 
@@ -56,7 +55,7 @@ public class UserDateInfoVerifyUtils {
      */
     public static void verifyUserYm(QUserDateInfo qUserDateInfo) {
         if (qUserDateInfo.getUserId() == null) {
-            throw new ServiceException("请选择用户");
+            throw new RuntimeException("请选择用户");
         }
         verifyYm(qUserDateInfo);
     }
@@ -68,7 +67,7 @@ public class UserDateInfoVerifyUtils {
      */
     public static void verifyUserYmd(QUserDateInfo qUserDateInfo) {
         if (qUserDateInfo.getUserId() == null) {
-            throw new ServiceException("请选择用户");
+            throw new RuntimeException("请选择用户");
         }
         verifyYmd(qUserDateInfo);
     }
@@ -89,7 +88,7 @@ public class UserDateInfoVerifyUtils {
             targetLocalDate.withDayOfMonth(qUserDateInfo.getDay());
         }
         if (targetLocalDate.isAfter(currentLocalDate)) {
-            throw new ServiceException(errorMsg);
+            throw new RuntimeException(errorMsg);
         }
     }
 }
