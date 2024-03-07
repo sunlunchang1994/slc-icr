@@ -6,7 +6,7 @@ import java.util.Map;
 
 /**
  * <pre>
- *     author: slc
+ *     author: Blankj
  *     time  : 19/11/16
  *     desc  : 拼音相关工具类
  * </pre>

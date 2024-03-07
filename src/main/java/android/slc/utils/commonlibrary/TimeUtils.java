@@ -10,7 +10,7 @@ import java.util.*;
 
 /**
  * <pre>
- *     author: slc
+ *     author: Blankj
  *     time  : 2016/08/02
  *     desc  : utils about time
  * </pre>

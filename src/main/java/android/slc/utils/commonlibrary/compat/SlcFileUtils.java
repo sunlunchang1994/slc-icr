@@ -3,6 +3,7 @@ package android.slc.utils.commonlibrary.compat;
 import cn.hutool.core.io.file.FileNameUtil;
 import cn.hutool.core.text.StrPool;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.time.DateFormatUtils;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
@@ -11,47 +12,12 @@ import java.util.Locale;
 
 /**
  * <pre>
- *     author: Blankj
+ *     author: SLC
  *     blog  : http://blankj.com
- *     time  : 2016/05/03
- *     desc  : utils about file
+ *     time  : 2019/05/03
  * </pre>
  */
 public final class SlcFileUtils {
-
-    //TODO 后加
-    public static final String TIME_FORMAT = "_yyyyMMdd_HHmmss";
-
-    public static String newFileNameByTime(String timeFormatHeader) {
-        final Date date = new Date(System.currentTimeMillis());
-        //必须要加上单引号
-        final SimpleDateFormat dateFormat = new SimpleDateFormat("'" + timeFormatHeader + "'" + TIME_FORMAT,
-                Locale.getDefault());
-        return dateFormat.format(date);
-    }
-
-    /**
-     * @param timeFormatHeader 格式化的头(除去时间部分)
-     * @param extension        后缀名
-     * @return 返回时间格式化后的文件名
-     */
-    public static String newFileNameByTime(String timeFormatHeader, String extension) {
-        return newFileNameByTime(timeFormatHeader) + "." + extension;
-    }
-
-    public static String byte2FitMemorySize(final long byteNum) {
-        if (byteNum < 0) {
-            return "shouldn't be less than zero!";
-        } else if (byteNum < 1024) {
-            return String.format(Locale.getDefault(), "%.3fB", (double) byteNum);
-        } else if (byteNum < 1048576) {
-            return String.format(Locale.getDefault(), "%.3fKB", (double) byteNum / 1024);
-        } else if (byteNum < 1073741824) {
-            return String.format(Locale.getDefault(), "%.3fMB", (double) byteNum / 1048576);
-        } else {
-            return String.format(Locale.getDefault(), "%.3fGB", (double) byteNum / 1073741824);
-        }
-    }
 
     private static final String[][] MIME_MAP_TABLE = {
             {".3gp", "video/3gpp"}, {".apk", "application/vnd.android.package-archive"}, {".asf", "video/x-ms-asf"}, {".avi",
@@ -73,11 +39,39 @@ public final class SlcFileUtils {
             "-ms-wma"}, {".wmv", "audio/x-ms-wmv"}, {".wps", "application/vnd.ms-works"},
             {".xml", "text/plain"}, {".z", "application/x-compress"}, {".zip", "application/zip"}, {"", "*/*"}};
 
+
+    public static final String TIME_FORMAT = "_yyyyMMdd_HHmmss";
+
     /**
-     * 更具一个未知路径获取文件名
+     * @param timeFormatHeader 格式化的头(除去时间部分)
+     * @param extension        后缀名
+     * @return 返回时间格式化后的文件名
+     */
+    public static String newFileNameByTime(String timeFormatHeader, String extension) {
+        return newFileNameByTime(timeFormatHeader) + "." + extension;
+    }
+
+    public static String newFileNameByTime(String timeFormatHeader) {
+        final Date date = new Date(System.currentTimeMillis());
+        //必须要加上单引号
+        final SimpleDateFormat dateFormat = new SimpleDateFormat("'" + timeFormatHeader + "'" + TIME_FORMAT,
+                Locale.getDefault());
+        return dateFormat.format(date);
+    }
+
+    /**
+     * 获取日期路径
+     * @return
+     */
+    public static String datePath() {
+        return SlcTimeUtils.datePath();
+    }
+
+    /**
+     * 根据一个未知路径获取文件名
      *
      * @param path
-     * @return
+     * @return 如果path为空自动生成一个文件名
      */
     public static String getFileNameByUnknownPath(String path) {
         if (StringUtils.isEmpty(path)) {
@@ -88,6 +82,20 @@ public final class SlcFileUtils {
             return path;
         }
         return path.substring(lastSetIndex + 1);
+    }
+
+    public static String byte2FitMemorySize(final long byteNum) {
+        if (byteNum < 0) {
+            return "shouldn't be less than zero!";
+        } else if (byteNum < 1024) {
+            return String.format(Locale.getDefault(), "%.3fB", (double) byteNum);
+        } else if (byteNum < 1048576) {
+            return String.format(Locale.getDefault(), "%.3fKB", (double) byteNum / 1024);
+        } else if (byteNum < 1073741824) {
+            return String.format(Locale.getDefault(), "%.3fMB", (double) byteNum / 1048576);
+        } else {
+            return String.format(Locale.getDefault(), "%.3fGB", (double) byteNum / 1073741824);
+        }
     }
 
     public static String getSuffixCarryDot(File file) {

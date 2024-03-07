@@ -1,6 +1,9 @@
 package android.slc.utils.commonlibrary.compat;
 
-import java.io.Serializable;
+import android.slc.utils.query.entity.QDateInfo;
+import org.apache.commons.lang3.time.DateFormatUtils;
+
+import java.lang.management.ManagementFactory;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -125,38 +128,6 @@ public class SlcTimeUtils {
         qDateInfo.setMonth(Integer.parseInt(month));
         return qDateInfo;
     }
-    public static class QDateInfo implements Serializable {
-
-        protected Integer year;
-
-        protected Integer month;
-
-        protected Integer day;
-
-        public Integer getYear() {
-            return year;
-        }
-
-        public void setYear(Integer year) {
-            this.year = year;
-        }
-
-        public Integer getMonth() {
-            return month;
-        }
-
-        public void setMonth(Integer month) {
-            this.month = month;
-        }
-
-        public Integer getDay() {
-            return day;
-        }
-
-        public void setDay(Integer day) {
-            this.day = day;
-        }
-    }
 
     /*--------------------------QDateInfo相关 end-----------------------------*/
 
@@ -210,4 +181,21 @@ public class SlcTimeUtils {
     public static float minute2Hour(int minute) {
         return (float) minute / VALUE_HOUR_WITH_MINUTE;
     }
+
+    /**
+     * 日期路径 即年/月/日 如2018/08/08
+     */
+    public static final String datePath() {
+        Date now = new Date();
+        return DateFormatUtils.format(now, "yyyy/MM/dd");
+    }
+
+    /**
+     * 获取程序启动时间
+     */
+    public static Date getJavaStartDate() {
+        long time = ManagementFactory.getRuntimeMXBean().getStartTime();
+        return new Date(time);
+    }
+
 }
