@@ -1,13 +1,10 @@
 package android.slc.utils.query;
 
-import android.slc.utils.SlcUtilsConstants;
 import android.slc.utils.commonlibrary.compat.SlcTimeUtils;
 import android.slc.utils.query.entity.QUserDateRange;
 import cn.hutool.core.date.DatePattern;
-import cn.hutool.core.date.DateUnit;
 import cn.hutool.core.date.DateUtil;
 import org.apache.commons.lang3.StringUtils;
-import java.text.ParseException;
 
 /**
  * 用户日期信息验证工具类
