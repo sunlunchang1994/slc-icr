@@ -1,6 +1,7 @@
 package android.slc.utils.commonlibrary.compat;
 
 import android.slc.utils.query.entity.QDateInfo;
+import io.reactivex.rxjava3.annotations.NonNull;
 import org.apache.commons.lang3.time.DateFormatUtils;
 
 import java.lang.management.ManagementFactory;
@@ -20,6 +21,7 @@ public class SlcTimeUtils {
     public final static int VALUE_HOUR_WITH_MILLIS = VALUE_MINUTE_WITH_MILLIS * 60;
     public final static int VALUE_HOUR_WITH_MINUTE = 60;//1小时/分单位
     public final static int VALUE_DAY_WITH_MILLIS = VALUE_HOUR_WITH_MILLIS * 24;
+
     /**
      * 清除日历
      *
@@ -70,19 +72,31 @@ public class SlcTimeUtils {
     }
 
     public static Date localDate2date(LocalDate localDate) {
+        if (localDate == null) {
+            return null;
+        }
         return Date.from(localDate.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant());
     }
 
     public static Date localDateTime2date(LocalDateTime localDateTime) {
+        if (localDateTime == null) {
+            return null;
+        }
         return Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
     }
 
-    public static long localDate2Millisecond(LocalDate localDate) {
+    public static Long localDate2Millisecond(LocalDate localDate) {
+        if (localDate == null) {
+            return null;
+        }
         //return localDateTime.atZone(ZoneId.of("Asia/Shanghai")).toInstant().getEpochSecond();
         return localDate.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
     }
 
-    public static long localDateTime2Millisecond(LocalDateTime localDateTime) {
+    public static Long localDateTime2Millisecond(LocalDateTime localDateTime) {
+        if (localDateTime == null) {
+            return null;
+        }
         //return localDateTime.atZone(ZoneId.of("Asia/Shanghai")).toInstant().getEpochSecond();
         return localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
     }
@@ -94,7 +108,7 @@ public class SlcTimeUtils {
      * @param day
      * @return
      */
-    public static boolean checkTimeLaterTargetDay(LocalDate localDate, int day) {
+    public static boolean checkTimeLaterTargetDay(@NonNull LocalDate localDate, int day) {
         return checkTimeLaterTargetDay(localDate.atStartOfDay(), day);
     }
 
@@ -105,7 +119,7 @@ public class SlcTimeUtils {
      * @param day
      * @return
      */
-    public static boolean checkTimeLaterTargetDay(LocalDateTime localDateTime, int day) {
+    public static boolean checkTimeLaterTargetDay(@NonNull LocalDateTime localDateTime, int day) {
         LocalDateTime currentLocalDateTime = LocalDateTime.now().minusDays(day);
         return currentLocalDateTime.isBefore(localDateTime);
     }
@@ -126,6 +140,19 @@ public class SlcTimeUtils {
         QDateInfo qDateInfo = new QDateInfo();
         qDateInfo.setYear(Integer.parseInt(year));
         qDateInfo.setMonth(Integer.parseInt(month));
+        return qDateInfo;
+    }
+
+    /**
+     * 字符串年月日转int
+     *
+     * @param yearMonthDay
+     * @return
+     */
+    public static QDateInfo strYMD2Int(String yearMonthDay) {
+        QDateInfo qDateInfo = strYM2Int(yearMonthDay);
+        String day = yearMonthDay.split("-")[2];
+        qDateInfo.setDay(Integer.parseInt(day));
         return qDateInfo;
     }
 
