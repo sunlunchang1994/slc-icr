@@ -8,6 +8,9 @@ public class SlcUtilsConstants {
         //未删除flag
         public static final int STATUS_DEL_FLAG_UN = 0;
         public static final String STATUS_DEL_FLAG_UN_STR = STATUS_DEL_FLAG_UN + "";
+        //删除flag
+        public static final int STATUS_DEL_FLAG = 0;
+        public static final String STATUS_DEL_FLAG_STR = STATUS_DEL_FLAG + "";
         //系统开关
         public static final int STATUS_SYS_NORMAL_DISABLE_ON = 0;//启用
         public static final int STATUS_SYS_NORMAL_DISABLE_OFF = 1;//停用
