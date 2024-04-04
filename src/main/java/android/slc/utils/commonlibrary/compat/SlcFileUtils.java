@@ -2,6 +2,7 @@ package android.slc.utils.commonlibrary.compat;
 
 import cn.hutool.core.io.file.FileNameUtil;
 import cn.hutool.core.text.StrPool;
+import cn.hutool.core.util.StrUtil;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateFormatUtils;
 
@@ -61,6 +62,7 @@ public final class SlcFileUtils {
 
     /**
      * 获取日期路径
+     *
      * @return
      */
     public static String datePath() {
@@ -104,5 +106,12 @@ public final class SlcFileUtils {
 
     public static String getSuffixCarryDot(String fileName) {
         return StrPool.DOT + FileNameUtil.getSuffix(fileName);
+    }
+
+    public static String complementSeparator(String path) {
+        if (!StrUtil.endWith(path, File.separator)) {
+            return path + File.separator;
+        }
+        return path;
     }
 }
