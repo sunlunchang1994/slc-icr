@@ -108,10 +108,51 @@ public final class SlcFileUtils {
         return StrPool.DOT + FileNameUtil.getSuffix(fileName);
     }
 
+    /**
+     * 补全结尾文件分隔符
+     *
+     * @param path
+     * @return
+     */
     public static String complementSeparator(String path) {
         if (!StrUtil.endWith(path, File.separator)) {
             return path + File.separator;
         }
         return path;
+    }
+
+    /**
+     * 移除结尾文件分隔符
+     *
+     * @param path
+     * @return
+     */
+    public static String removeSeparator(String path) {
+        String result = StrUtil.removeSuffix(path, File.separator);
+        return result;
+    }
+
+    /**
+     * 补全开头文件分隔符
+     *
+     * @param path
+     * @return
+     */
+    public static String complementSeparatorWithStart(String path) {
+        if (!StrUtil.startWith(path, File.separator)) {
+            return File.separator + path;
+        }
+        return path;
+    }
+
+    /**
+     * 移除开头文件分隔符
+     *
+     * @param path
+     * @return
+     */
+    public static String removeSeparatorWithStart(String path) {
+        String result = StrUtil.removePrefix(path, File.separator);
+        return result;
     }
 }
