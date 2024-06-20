@@ -5,8 +5,12 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>android.slc</groupId>
-    <artifactId>ruoyi_utils</artifactId>
+    <artifactId>icr</artifactId>
     <version>1.0</version>
+
+    <description>
+        这是我之前写的一个聊天室模块，此模块只具有单纯的聊天室功能，不具备消息发送接收等能力，具体的消息接收与发送须实现模块中相应的服务（目前在项目中已经实现）。
+    </description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -16,11 +20,9 @@
         <maven.version>3.8.0</maven.version>
 
         <slc.utils.version>1.9</slc.utils.version>
-        <pagehelper.boot.version>1.4.1</pagehelper.boot.version>
-        <jackson.databind.version>2.12.6</jackson.databind.version>
+        <slc.ruoyi.version>1.1</slc.ruoyi.version>
     </properties>
     <dependencies>
-
         <!--slc 工具包-->
         <dependency>
             <groupId>com.gitee.slcpublic</groupId>
@@ -28,18 +30,11 @@
             <version>${slc.utils.version}</version>
             <scope>provided</scope>
         </dependency>
-        <!-- pagehelper 分页插件 -->
+        <!--slc ruoyi-->
         <dependency>
-            <groupId>com.github.pagehelper</groupId>
-            <artifactId>pagehelper-spring-boot-starter</artifactId>
-            <version>${pagehelper.boot.version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <!-- JSON工具类 -->
-        <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-            <version>${jackson.databind.version}</version>
+            <groupId>com.gitee.slcpublic</groupId>
+            <artifactId>slc-ruoyi-utils</artifactId>
+            <version>${slc.ruoyi.version}</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
