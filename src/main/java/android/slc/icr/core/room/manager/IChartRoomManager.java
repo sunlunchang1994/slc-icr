@@ -44,9 +44,9 @@ public interface IChartRoomManager extends Observer<IcrMessage> {
 
     void onMessage(IcrMessage message) throws Exception;
 
-    List<IcrChartRoom> getChartRoomList();
+    List<IcrChartRoom> getOnlyReadChartRoomList();
 
-    IcrChartRoom findChartRoomByRoomId(String roomId);
+    IcrChartRoom findOnlyReadChartRoomByRoomId(String roomId);
 
 
 }

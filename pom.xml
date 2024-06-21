@@ -6,10 +6,10 @@
 
     <groupId>android.slc</groupId>
     <artifactId>icr</artifactId>
-    <version>1.0</version>
+    <version>1.1</version>
 
     <description>
-        这是我之前写的一个聊天室模块，此模块只具有单纯的聊天室功能，不具备消息发送接收等能力，具体的消息接收与发送须实现模块中相应的服务（目前在项目中已经实现）。
+        这是我之前写的一个聊天室模块，此模块只具有单纯的聊天室功能，不具备消息发送接收等能力，具体的消息接收与发送须实现模块中相应的服务。
     </description>
 
     <properties>
@@ -19,8 +19,7 @@
         <maven.compiler.target>${jvm.target}</maven.compiler.target>
         <maven.version>3.8.0</maven.version>
 
-        <slc.utils.version>1.9</slc.utils.version>
-        <slc.ruoyi.version>1.1</slc.ruoyi.version>
+        <slc.utils.version>2.0</slc.utils.version>
     </properties>
     <dependencies>
         <!--slc 工具包-->
@@ -31,12 +30,12 @@
             <scope>provided</scope>
         </dependency>
         <!--slc ruoyi-->
-        <dependency>
+        <!--<dependency>
             <groupId>com.gitee.slcpublic</groupId>
             <artifactId>slc-ruoyi-utils</artifactId>
             <version>${slc.ruoyi.version}</version>
             <scope>provided</scope>
-        </dependency>
+        </dependency>-->
     </dependencies>
     <build>
         <resources>

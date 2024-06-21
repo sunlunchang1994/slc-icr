@@ -38,11 +38,11 @@ public abstract class AbsChartRoomManager<R extends AbsChartRoomStudio> implemen
 
     public AbsChartRoomManager() {
         Observable.create(new ObservableOnSubscribe<IcrMessage>() {
-            @Override
-            public void subscribe(@NonNull ObservableEmitter<IcrMessage> emitter) {
-                AbsChartRoomManager.this.messageEmitter = emitter;
-            }
-        }).subscribeOn(Schedulers.io())
+                    @Override
+                    public void subscribe(@NonNull ObservableEmitter<IcrMessage> emitter) {
+                        AbsChartRoomManager.this.messageEmitter = emitter;
+                    }
+                }).subscribeOn(Schedulers.io())
                 .unsubscribeOn(Schedulers.io())
                 .observeOn(OBSERVE_ON_SCHEDULER)
                 .subscribe(this);
@@ -176,8 +176,7 @@ public abstract class AbsChartRoomManager<R extends AbsChartRoomStudio> implemen
      */
     protected abstract R createChartRoomStudio(IcrChartRoom icrChartRoom);
 
-    @Override
-    public List<IcrChartRoom> getChartRoomList() {
+    protected List<IcrChartRoom> getChartRoomList() {
         Collection<R> chartRoomStudioCollection = chartRoomByRoomIdMap.values();
         final List<IcrChartRoom> icrChartRoomList = new ArrayList<>();
         CollectionUtil.forEach(chartRoomStudioCollection, new CollUtil.Consumer<R>() {
@@ -186,12 +185,32 @@ public abstract class AbsChartRoomManager<R extends AbsChartRoomStudio> implemen
                 icrChartRoomList.add(value.getIcrChartRoom());
             }
         });
-        String dataList = GsonUtils.toJson(icrChartRoomList);
-        List<IcrChartRoom> icrChartRoomListResult = GsonUtils.fromJson(dataList, GsonUtils.getListType(IcrChartRoom.class));
+        return icrChartRoomList;
+    }
+
+    @Override
+    public List<IcrChartRoom> getOnlyReadChartRoomList() {
+        final List<IcrChartRoom> icrChartRoomList = getChartRoomList();
+        String icrChartRoomListStr = GsonUtils.toJson(icrChartRoomList);
+        List<IcrChartRoom> icrChartRoomListResult = GsonUtils.fromJson(icrChartRoomListStr, GsonUtils.getListType(IcrChartRoom.class));
         if (icrChartRoomListResult == null) {
             icrChartRoomListResult = new ArrayList<>();
         }
         return icrChartRoomListResult;
+    }
+
+    /**
+     * 根据聊天室id查询聊天室
+     *
+     * @param roomId
+     * @return
+     */
+    protected IcrChartRoom findChartRoomByRoomId(String roomId) {
+        R chartRoomStudio = chartRoomByRoomIdMap.get(roomId);
+        if (chartRoomStudio != null) {
+            return chartRoomStudio.getIcrChartRoom();
+        }
+        return null;
     }
 
     /**
@@ -201,12 +220,14 @@ public abstract class AbsChartRoomManager<R extends AbsChartRoomStudio> implemen
      * @return
      */
     @Override
-    public IcrChartRoom findChartRoomByRoomId(String roomId) {
-        R chartRoomStudio = chartRoomByRoomIdMap.get(roomId);
-        if (chartRoomStudio != null) {
-            return chartRoomStudio.getIcrChartRoom();
+    public IcrChartRoom findOnlyReadChartRoomByRoomId(String roomId) {
+        IcrChartRoom icrChartRoom = findChartRoomByRoomId(roomId);
+        if (icrChartRoom == null) {
+            return null;
         }
-        return null;
+        String icrChartRoomStr = GsonUtils.toJson(icrChartRoom);
+        IcrChartRoom icrChartRoomResult = GsonUtils.fromJson(icrChartRoomStr, IcrChartRoom.class);
+        return icrChartRoomResult;
     }
 
     //---------------消息发送 start-------------------------//

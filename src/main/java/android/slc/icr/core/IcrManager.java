@@ -84,7 +84,7 @@ public class IcrManager implements IIcrManager {
     public List<IcrChartRoom> getChartRoomList(String msgType) {
         IChartRoomManager roomManager = this.roomManagerMap.get(msgType);
         if (roomManager != null) {
-            return roomManager.getChartRoomList();
+            return roomManager.getOnlyReadChartRoomList();
         }
         return new ArrayList<>();
     }
@@ -95,7 +95,7 @@ public class IcrManager implements IIcrManager {
         if (StringUtils.isEmpty(msgType)) {
             CollectionUtil.forEach(roomManagerMap.values(), (CollUtil.Consumer<IChartRoomManager>) (roomManager, index) -> {
                 if (roomManager != null) {
-                    CollectionUtil.forEach(roomManager.getChartRoomList(), (CollUtil.Consumer<IcrChartRoom>) (value, index1) -> {
+                    CollectionUtil.forEach(roomManager.getOnlyReadChartRoomList(), (CollUtil.Consumer<IcrChartRoom>) (value, index1) -> {
                         if (StringUtils.equals(value.getCreateUserId(), createUser)) {
                             icrChartRoomList.add(value);
                         }
@@ -105,7 +105,7 @@ public class IcrManager implements IIcrManager {
         } else {
             IChartRoomManager roomManager = this.roomManagerMap.get(msgType);
             if (roomManager != null) {
-                CollectionUtil.forEach(roomManager.getChartRoomList(), (CollUtil.Consumer<IcrChartRoom>) (value, index) -> {
+                CollectionUtil.forEach(roomManager.getOnlyReadChartRoomList(), (CollUtil.Consumer<IcrChartRoom>) (value, index) -> {
                     if (StringUtils.equals(value.getCreateUserId(), createUser)) {
                         icrChartRoomList.add(value);
                     }
@@ -119,7 +119,7 @@ public class IcrManager implements IIcrManager {
     public IcrChartRoom findChartRoomByRoomId(String roomId, String msgType) {
         IChartRoomManager roomManager = this.roomManagerMap.get(msgType);
         if (roomManager != null) {
-            return roomManager.findChartRoomByRoomId(roomId);
+            return roomManager.findOnlyReadChartRoomByRoomId(roomId);
         }
         return null;
     }
