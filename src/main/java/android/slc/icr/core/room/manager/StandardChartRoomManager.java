@@ -1,6 +1,5 @@
 package android.slc.icr.core.room.manager;
 
-
 import android.slc.icr.core.entity.IcrChartRoom;
 import android.slc.icr.core.entity.IcrMessage;
 import android.slc.icr.core.room.studio.StandardChartRoomStudio;
@@ -28,6 +27,6 @@ public class StandardChartRoomManager extends AbsChartRoomManager<StandardChartR
 
     @Override
     protected StandardChartRoomStudio createChartRoomStudio(IcrChartRoom icrChartRoom) {
-        return new StandardChartRoomStudio(icrChartRoom, getIcrMessageRemoteService(),this);
+        return new StandardChartRoomStudio(icrChartRoom, getIcrMessageRemoteService(), getIcrPersistenceService().getIcrChartRoomMemberService(), this);
     }
 }

@@ -4,6 +4,7 @@ import android.slc.icr.core.entity.IcrChartRoom;
 import android.slc.icr.core.entity.IcrMessage;
 import android.slc.icr.core.room.manager.IChartRoomManager;
 import android.slc.icr.service.IcrMessageRemoteService;
+import android.slc.icr.service.IcrPersistenceService;
 
 import java.util.List;
 
@@ -14,7 +15,7 @@ public interface IIcrManager {
     /**
      * 初始化
      */
-    void init(IcrMessageRemoteService icrMessageRemoteService);
+    void init(IcrMessageRemoteService icrMessageRemoteService, IcrPersistenceService icrPersistenceService);
 
     /**
      * 注册roomManager

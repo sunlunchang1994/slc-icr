@@ -18,19 +18,19 @@ public interface IcrChartRoomMemberService {
 
     IcrUserInfo removeMember(IcrUserInfo icrUserInfo);
 
-    IcrUserInfo removeMember(String userId);
+    IcrUserInfo removeMember(String roomId, String userId);
 
     boolean containsMember(IcrUserInfo icrUserInfo);
 
-    boolean containsMember(String userId);
+    boolean containsMember(String roomId, String userId);
 
-    IcrUserInfo findUserInfo(String userId);
+    IcrUserInfo findUserInfo(String roomId, String userId);
 
-    List<IcrUserInfo> getAllMember();
+    List<IcrUserInfo> getAllMember(String roomId);
 
-    long getMemberSize();
+    long getMemberSize(String roomId);
 
-    void removeAll();
+    void removeAll(String roomId);
 
 
 }

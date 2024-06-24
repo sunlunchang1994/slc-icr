@@ -11,6 +11,7 @@ import android.slc.icr.core.room.manager.LiveChartRoomManager;
 import android.slc.icr.core.room.manager.StandardChartRoomManager;
 import android.slc.icr.service.IcrManagerService;
 import android.slc.icr.service.IcrMessageRemoteService;
+import android.slc.icr.service.IcrPersistenceService;
 
 import java.util.List;
 
@@ -22,8 +23,8 @@ public class IcrManagerServiceImpl implements IcrManagerService {
     protected final IIcrManager webRtcManager = IcrManager.getInstance();
 
     @Override
-    public void init(IcrMessageRemoteService icrMessageRemoteService) {
-        webRtcManager.init(icrMessageRemoteService);
+    public void init(IcrMessageRemoteService icrMessageRemoteService, IcrPersistenceService icrPersistenceService) {
+        webRtcManager.init(icrMessageRemoteService, icrPersistenceService);
         registerRoomManager(StandardChartRoomManager.getInstance());
         registerRoomManager(LiveChartRoomManager.getInstance());
     }

@@ -3,6 +3,7 @@ package android.slc.icr.core.room.manager;
 import android.slc.icr.core.entity.IcrChartRoom;
 import android.slc.icr.core.entity.IcrMessage;
 import android.slc.icr.service.IcrMessageRemoteService;
+import android.slc.icr.service.IcrPersistenceService;
 import io.reactivex.rxjava3.annotations.NonNull;
 import io.reactivex.rxjava3.core.Observer;
 import io.reactivex.rxjava3.disposables.Disposable;
@@ -38,7 +39,7 @@ public interface IChartRoomManager extends Observer<IcrMessage> {
 
     String getRoomMsgType();
 
-    void setMustParam(IcrMessageRemoteService icrMessageRemoteService);
+    void setMustParam(IcrMessageRemoteService icrMessageRemoteService, IcrPersistenceService icrPersistenceService);
 
     void receiveMessage(IcrMessage message);
 

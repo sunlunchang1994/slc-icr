@@ -25,6 +25,7 @@ public abstract class AbsChartRoomStudio {
     private final IcrChartRoom icrChartRoom;
     //远程消息服务
     private final IcrMessageRemoteService icrMessageRemoteService;
+    //远程消息服务
     //房间成员服务
     private final IcrChartRoomMemberService icrChartRoomMemberService;
     //销毁房间监听
@@ -100,7 +101,7 @@ public abstract class AbsChartRoomStudio {
                 break;
             //加入房间
             case IcrConstants.Action.ACTION_CHART_ROOM_JOIN:
-                if (getIcrChartRoomMemberService().containsMember(sendId)) {
+                if (getIcrChartRoomMemberService().containsMember(getIcrChartRoomId(), sendId)) {
                     notifyJoinSucceed(sendId);
                     return;
                 }
@@ -119,7 +120,7 @@ public abstract class AbsChartRoomStudio {
                 break;
             //退出房间
             case IcrConstants.Action.ACTION_CHART_ROOM_LEFT:
-                IcrUserInfo icrUserInfoLeft = getIcrChartRoomMemberService().findUserInfo(sendId);
+                IcrUserInfo icrUserInfoLeft = getIcrChartRoomMemberService().findUserInfo(getIcrChartRoomId(), sendId);
                 if (icrUserInfoLeft == null) {
                     //不在房间内
                     IcrMessageUtils.sendChartRoomIllicit(getIcrMessageRemoteService(), action, IcrMessageUtils.STR_NOT_IN_ROOM, createMustInfo(getIcrChartRoomId(), sendId));
@@ -131,7 +132,7 @@ public abstract class AbsChartRoomStudio {
                                 .setContent(GsonUtils.toJson(icrUserInfoLeft))
                                 .build()));
                 sendMsg2AllMember(IcrConstants.Action.ACTION_CHART_ROOM_USER_LEFT, icrUserInfoLeft);
-                getIcrChartRoomMemberService().removeMember(sendId);
+                getIcrChartRoomMemberService().removeMember(getIcrChartRoomId(), sendId);
                 //通知成员改变
                 sendMemberChange();
                 break;
@@ -165,7 +166,7 @@ public abstract class AbsChartRoomStudio {
      */
     protected IcrUserInfo ensureJoinRoom(@NonNull String userId, @NonNull IcrUserInfo icrUserInfo, boolean notifyJoinRoom) {
         if (StrUtil.isNotEmpty(userId)) {
-            IcrUserInfo icrUserInfoJoin = getIcrChartRoomMemberService().findUserInfo(userId);
+            IcrUserInfo icrUserInfoJoin = getIcrChartRoomMemberService().findUserInfo(getIcrChartRoomId(), userId);
             if (icrUserInfoJoin == null) {
                 icrUserInfo.setUserId(userId);
                 icrUserInfoJoin = formatUserInfo(icrUserInfo);
@@ -222,7 +223,7 @@ public abstract class AbsChartRoomStudio {
         if (icrUserInfo == null || StrUtil.isEmpty(icrUserInfo.getUserId())) {
             return null;
         }
-        IcrUserInfo icrUserInfoJoin = getIcrChartRoomMemberService().findUserInfo(icrUserInfo.getUserId());
+        IcrUserInfo icrUserInfoJoin = getIcrChartRoomMemberService().findUserInfo(getIcrChartRoomId(), icrUserInfo.getUserId());
         if (icrUserInfoJoin != null) {
             return icrUserInfoJoin;
         }
@@ -268,8 +269,8 @@ public abstract class AbsChartRoomStudio {
                 IcrMessage.newBuilder()
                         .setAction(IcrConstants.Action.ACTION_CHART_ROOM_JOIN)
                         .setContent(GsonUtils.toJson(new IcrJoinInfo(getIcrChartRoom(),
-                                getIcrChartRoomMemberService().findUserInfo(sendId),
-                                getIcrChartRoomMemberService().getAllMember())))
+                                getIcrChartRoomMemberService().findUserInfo(getIcrChartRoomId(), sendId),
+                                getIcrChartRoomMemberService().getAllMember(getIcrChartRoomId()))))
                         .build()));
     }
 
@@ -280,7 +281,7 @@ public abstract class AbsChartRoomStudio {
      * @param content
      */
     protected void sendMsg2AllMember(String action, Object content) {
-        IterableUtils.forEach(icrChartRoomMemberService.getAllMember(), new Closure<IcrUserInfo>() {
+        IterableUtils.forEach(icrChartRoomMemberService.getAllMember(getIcrChartRoomId()), new Closure<IcrUserInfo>() {
             @Override
             public void execute(IcrUserInfo icrUserInfo) {
                 IcrMessage.Builder builder = IcrMessage.newBuilder().setAction(action);
@@ -302,10 +303,10 @@ public abstract class AbsChartRoomStudio {
      * 发送成员变化消息
      */
     protected void sendMemberChange() {
-        IterableUtils.forEach(icrChartRoomMemberService.getAllMember(),
+        IterableUtils.forEach(icrChartRoomMemberService.getAllMember(getIcrChartRoomId()),
                 userInfo -> icrMessageRemoteService.sendMessage(fillMustInfo(getIcrChartRoomId(), userInfo.getUserId(), IcrMessage.newBuilder()
                         .setAction(IcrConstants.Action.ACTION_CHART_ROOM_MEMBER_CHANGE)
-                        .setContent(String.valueOf(icrChartRoomMemberService.getMemberSize())).build())));
+                        .setContent(String.valueOf(icrChartRoomMemberService.getMemberSize(getIcrChartRoomId()))).build())));
     }
 
     /**

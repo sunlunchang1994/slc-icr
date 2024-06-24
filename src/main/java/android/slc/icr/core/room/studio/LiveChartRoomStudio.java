@@ -7,7 +7,6 @@ import android.slc.icr.core.entity.IcrMessage;
 import android.slc.icr.core.entity.IcrUserInfo;
 import android.slc.icr.core.room.manager.IDestroyRoomListener;
 import android.slc.icr.core.service.IcrChartRoomMemberService;
-import android.slc.icr.core.service.impl.SimpleIcrChartRoomMemberService;
 import android.slc.icr.core.utils.IcrMessageUtils;
 import android.slc.icr.service.IcrMessageRemoteService;
 import android.slc.utils.commonlibrary.GsonUtils;
@@ -15,12 +14,6 @@ import android.slc.utils.commonlibrary.GsonUtils;
 import java.util.Objects;
 
 public class LiveChartRoomStudio extends AbsChartRoomStudio {
-    public LiveChartRoomStudio(IcrChartRoom icrChartRoom,
-                               IcrMessageRemoteService icrMessageRemoteService,
-                               IDestroyRoomListener destroyRoomListener) {
-        this(icrChartRoom, icrMessageRemoteService, new SimpleIcrChartRoomMemberService(), destroyRoomListener);
-    }
-
     public LiveChartRoomStudio(IcrChartRoom icrChartRoom,
                                IcrMessageRemoteService icrMessageRemoteService,
                                IcrChartRoomMemberService icrChartRoomMemberService,
@@ -72,7 +65,7 @@ public class LiveChartRoomStudio extends AbsChartRoomStudio {
                 break;
             //停止上麦
             case IcrConstants.Action.ACTION_CHART_ROOM_ACTOR_STOP:
-                IcrUserInfo icrUserInfoActorStopCache = getIcrChartRoomMemberService().findUserInfo(sendId);
+                IcrUserInfo icrUserInfoActorStopCache = getIcrChartRoomMemberService().findUserInfo(getIcrChartRoomId(), sendId);
                 if (icrUserInfoActorStopCache == null) {
                     //缺少参数或没有权限
                     IcrMessageUtils.sendActionMissingParam(getIcrMessageRemoteService(), action, createMustInfo(sendId, sendId));
@@ -113,7 +106,7 @@ public class LiveChartRoomStudio extends AbsChartRoomStudio {
                 break;
             //退出聊天室
             case IcrConstants.Action.ACTION_CHART_ROOM_LEFT:
-                IcrUserInfo icrUserInfoLeft = getIcrChartRoomMemberService().findUserInfo(sendId);
+                IcrUserInfo icrUserInfoLeft = getIcrChartRoomMemberService().findUserInfo(getIcrChartRoomId(), sendId);
                 ensureActorLeft(icrUserInfoLeft, true);
                 break;
         }
@@ -142,6 +135,6 @@ public class LiveChartRoomStudio extends AbsChartRoomStudio {
     @Override
     public void destroy() {
         super.destroy();
-        getIcrChartRoomMemberService().removeAll();
+        getIcrChartRoomMemberService().removeAll(getIcrChartRoomId());
     }
 }

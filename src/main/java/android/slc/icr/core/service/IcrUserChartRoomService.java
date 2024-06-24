@@ -10,6 +10,7 @@ import java.util.List;
  * @date 2022/05/11 下午 2:02
  */
 public interface IcrUserChartRoomService {
+
     void attachUserByRoom(@NonNull IcrUserInfo icrUserInfo);
 
     void detachUserByRoom(@NonNull IcrUserInfo icrUserInfo);

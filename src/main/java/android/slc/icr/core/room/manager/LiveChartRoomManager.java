@@ -1,6 +1,5 @@
 package android.slc.icr.core.room.manager;
 
-
 import android.slc.icr.core.constant.IcrConstants;
 import android.slc.icr.core.entity.IcrChartRoom;
 import android.slc.icr.core.entity.IcrMessage;
@@ -59,6 +58,6 @@ public class LiveChartRoomManager extends AbsChartRoomManager<LiveChartRoomStudi
 
     @Override
     protected LiveChartRoomStudio createChartRoomStudio(IcrChartRoom icrChartRoom) {
-        return new LiveChartRoomStudio(icrChartRoom, getIcrMessageRemoteService(),this);
+        return new LiveChartRoomStudio(icrChartRoom, getIcrMessageRemoteService(), getIcrPersistenceService().getIcrChartRoomMemberService(), this);
     }
 }

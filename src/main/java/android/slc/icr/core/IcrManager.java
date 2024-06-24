@@ -4,8 +4,8 @@ import android.slc.icr.core.entity.IcrChartRoom;
 import android.slc.icr.core.entity.IcrMessage;
 import android.slc.icr.core.entity.IcrUserInfo;
 import android.slc.icr.core.room.manager.IChartRoomManager;
-import android.slc.icr.core.service.impl.SimpleIcrUserChartRoomService;
 import android.slc.icr.service.IcrMessageRemoteService;
+import android.slc.icr.service.IcrPersistenceService;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.collection.CollectionUtil;
@@ -20,6 +20,7 @@ public class IcrManager implements IIcrManager {
     private static final IcrManager ICR_MANAGER = new IcrManager();
     private final Map<String, IChartRoomManager> roomManagerMap = new HashMap<>();
     private IcrMessageRemoteService icrMessageRemoteService;
+    private IcrPersistenceService icrPersistenceService;
 
     /**
      * 获取其实例
@@ -35,13 +36,14 @@ public class IcrManager implements IIcrManager {
     }
 
     @Override
-    public void init(IcrMessageRemoteService icrMessageRemoteService) {
+    public void init(IcrMessageRemoteService icrMessageRemoteService, IcrPersistenceService icrPersistenceService) {
         this.icrMessageRemoteService = icrMessageRemoteService;
+        this.icrPersistenceService = icrPersistenceService;
     }
 
     @Override
     public void registerRoomManager(IChartRoomManager roomManager) {
-        roomManager.setMustParam(this.icrMessageRemoteService);
+        roomManager.setMustParam(this.icrMessageRemoteService, this.icrPersistenceService);
         roomManagerMap.put(roomManager.getRoomMsgType(), roomManager);
     }
 
@@ -60,7 +62,7 @@ public class IcrManager implements IIcrManager {
                 }
             } else if (StringUtils.isNotEmpty(message.getSender())) {
                 //可能出现在用户掉线这样的场景
-                CollectionUtil.forEach(SimpleIcrUserChartRoomService.getInstance().findByUserId(message.getSender()),
+                CollectionUtil.forEach(icrPersistenceService.getIcrUserChartRoomService().findByUserId(message.getSender()),
                         new CollUtil.Consumer<IcrUserInfo>() {
                             @Override
                             public void accept(IcrUserInfo value, int index) {

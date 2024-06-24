@@ -6,6 +6,7 @@ import android.slc.icr.core.entity.IcrMessage;
 import android.slc.icr.core.room.studio.AbsChartRoomStudio;
 import android.slc.icr.core.utils.IcrMessageUtils;
 import android.slc.icr.service.IcrMessageRemoteService;
+import android.slc.icr.service.IcrPersistenceService;
 import android.slc.utils.commonlibrary.GsonUtils;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.collection.CollectionUtil;
@@ -35,7 +36,10 @@ public abstract class AbsChartRoomManager<R extends AbsChartRoomStudio> implemen
     //聊天室 根据聊天室id进行的绑定
     protected final Map<String, R> chartRoomByRoomIdMap = new ConcurrentHashMap<>();
     protected ObservableEmitter<IcrMessage> messageEmitter;
+    //远程消息服务
     private IcrMessageRemoteService icrMessageRemoteService;
+    //持久化服务
+    private IcrPersistenceService icrPersistenceService;
 
     public AbsChartRoomManager() {
         Observable.create(new ObservableOnSubscribe<IcrMessage>() {
@@ -50,12 +54,17 @@ public abstract class AbsChartRoomManager<R extends AbsChartRoomStudio> implemen
     }
 
     @Override
-    public void setMustParam(IcrMessageRemoteService icrMessageRemoteService) {
+    public void setMustParam(IcrMessageRemoteService icrMessageRemoteService, IcrPersistenceService icrPersistenceService) {
         this.icrMessageRemoteService = icrMessageRemoteService;
+        this.icrPersistenceService = icrPersistenceService;
     }
 
     protected IcrMessageRemoteService getIcrMessageRemoteService() {
         return icrMessageRemoteService;
+    }
+
+    protected IcrPersistenceService getIcrPersistenceService() {
+        return icrPersistenceService;
     }
 
     @Override

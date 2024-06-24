@@ -2,12 +2,14 @@ package android.slc.icr.core.service.impl;
 
 import android.slc.icr.core.entity.IcrUserInfo;
 import android.slc.icr.core.service.IcrChartRoomMemberService;
+import android.slc.icr.core.service.IcrUserChartRoomService;
 import cn.hutool.core.collection.CollectionUtil;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
 /**
  * 简单的房间成员服务 一个房间搭配一个
@@ -17,18 +19,36 @@ import java.util.Map;
  * @date 2022/05/10 上午 11:52
  */
 public class SimpleIcrChartRoomMemberService implements IcrChartRoomMemberService {
+
+    public IcrUserChartRoomService icrUserChartRoomService;
+
     /**
      * 用户集合，使用map的形式呈现，key为成员的id，value为成员的用户信息和状态，通过map获取方便
      */
-    private final Map<String, IcrUserInfo> userInfoMap = new HashMap<>();
+    public final Map<String, Map<String, IcrUserInfo>> roomIcrUserInfoMap = new HashMap<>();
+
+    public SimpleIcrChartRoomMemberService(IcrUserChartRoomService icrUserChartRoomService) {
+        this.icrUserChartRoomService = icrUserChartRoomService;
+    }
+
+    private Map<String, IcrUserInfo> getUserInfoMapByRoomId(String roomId) {
+        Map<String, IcrUserInfo> userInfoMap = roomIcrUserInfoMap.computeIfAbsent(roomId, new Function<String, Map<String, IcrUserInfo>>() {
+            @Override
+            public Map<String, IcrUserInfo> apply(String s) {
+                return new HashMap<>();
+            }
+        });
+        return userInfoMap;
+    }
 
     @Override
     public boolean addMember(IcrUserInfo icrUserInfo) {
         if (icrUserInfo == null) {
             return false;
         }
+        Map<String, IcrUserInfo> userInfoMap = getUserInfoMapByRoomId(icrUserInfo.getRelateId());
         userInfoMap.put(icrUserInfo.getUserId(), icrUserInfo);
-        SimpleIcrUserChartRoomService.getInstance().attachUserByRoom(icrUserInfo);
+        icrUserChartRoomService.attachUserByRoom(icrUserInfo);
         return true;
     }
 
@@ -37,6 +57,7 @@ public class SimpleIcrChartRoomMemberService implements IcrChartRoomMemberServic
         if (icrUserInfo == null) {
             return false;
         }
+        Map<String, IcrUserInfo> userInfoMap = getUserInfoMapByRoomId(icrUserInfo.getRelateId());
         userInfoMap.put(icrUserInfo.getUserId(), icrUserInfo);
         return true;
     }
@@ -46,12 +67,13 @@ public class SimpleIcrChartRoomMemberService implements IcrChartRoomMemberServic
         if (icrUserInfo == null) {
             return null;
         }
-        SimpleIcrUserChartRoomService.getInstance().detachUserByRoom(icrUserInfo);
-        return removeMember(icrUserInfo.getUserId());
+        icrUserChartRoomService.detachUserByRoom(icrUserInfo);
+        return removeMember(icrUserInfo.getRelateId(), icrUserInfo.getUserId());
     }
 
     @Override
-    public IcrUserInfo removeMember(String userId) {
+    public IcrUserInfo removeMember(String roomId, String userId) {
+        Map<String, IcrUserInfo> userInfoMap = getUserInfoMapByRoomId(roomId);
         return userInfoMap.remove(userId);
     }
 
@@ -60,21 +82,24 @@ public class SimpleIcrChartRoomMemberService implements IcrChartRoomMemberServic
         if (icrUserInfo == null) {
             return false;
         }
-        return containsMember(icrUserInfo.getUserId());
+        return containsMember(icrUserInfo.getRelateId(), icrUserInfo.getUserId());
     }
 
     @Override
-    public boolean containsMember(String userId) {
+    public boolean containsMember(String roomId, String userId) {
+        Map<String, IcrUserInfo> userInfoMap = getUserInfoMapByRoomId(roomId);
         return userInfoMap.containsKey(userId);
     }
 
     @Override
-    public IcrUserInfo findUserInfo(String userId) {
+    public IcrUserInfo findUserInfo(String roomId, String userId) {
+        Map<String, IcrUserInfo> userInfoMap = getUserInfoMapByRoomId(roomId);
         return userInfoMap.get(userId);
     }
 
     @Override
-    public List<IcrUserInfo> getAllMember() {
+    public List<IcrUserInfo> getAllMember(String roomId) {
+        Map<String, IcrUserInfo> userInfoMap = getUserInfoMapByRoomId(roomId);
         List<IcrUserInfo> icrUserInfoList = new ArrayList<>(userInfoMap.values());
         CollectionUtil.sort(icrUserInfoList, (o1, o2) -> {
             if (o1.isCreate() == o2.isActor()) {
@@ -86,13 +111,15 @@ public class SimpleIcrChartRoomMemberService implements IcrChartRoomMemberServic
     }
 
     @Override
-    public long getMemberSize() {
+    public long getMemberSize(String roomId) {
+        Map<String, IcrUserInfo> userInfoMap = getUserInfoMapByRoomId(roomId);
         return userInfoMap.size();
     }
 
     @Override
-    public void removeAll() {
-        userInfoMap.keySet().forEach(userId -> SimpleIcrUserChartRoomService.getInstance().detachUserByRoom(userInfoMap.get(userId)));
+    public void removeAll(String roomId) {
+        Map<String, IcrUserInfo> userInfoMap = getUserInfoMapByRoomId(roomId);
+        userInfoMap.keySet().forEach(userId -> icrUserChartRoomService.detachUserByRoom(userInfoMap.get(userId)));
         userInfoMap.clear();
     }
 }
