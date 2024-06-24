@@ -9,6 +9,16 @@ public class IcrChartRoom implements Serializable {
     private String createUserId;
     private String roomType;
 
+    public IcrChartRoom() {
+    }
+
+    public IcrChartRoom(String roomId, String roomName, String createUserId, String roomType) {
+        this.roomId = roomId;
+        this.roomName = roomName;
+        this.createUserId = createUserId;
+        this.roomType = roomType;
+    }
+
     public String getRoomId() {
         return roomId;
     }
@@ -42,10 +52,10 @@ public class IcrChartRoom implements Serializable {
     }
 
     public boolean selfTest() {
-        return roomId != null && roomId.length() > 0 &&
-                roomName != null && roomName.length() > 0 &&
-                createUserId != null && createUserId.length() > 0 &&
-                roomType != null && roomType.length() > 0;
+        return roomId != null && !roomId.isEmpty() &&
+                roomName != null && !roomName.isEmpty() &&
+                createUserId != null && !createUserId.isEmpty() &&
+                roomType != null && !roomType.isEmpty();
     }
 
     @Override
@@ -59,5 +69,40 @@ public class IcrChartRoom implements Serializable {
     @Override
     public int hashCode() {
         return Objects.hash(roomId);
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static class Builder {
+        private String roomId;
+        private String roomName;
+        private String createUserId;
+        private String roomType;
+
+        public Builder setRoomId(String roomId) {
+            this.roomId = roomId;
+            return this;
+        }
+
+        public Builder setRoomName(String roomName) {
+            this.roomName = roomName;
+            return this;
+        }
+
+        public Builder setCreateUserId(String createUserId) {
+            this.createUserId = createUserId;
+            return this;
+        }
+
+        public Builder setRoomType(String roomType) {
+            this.roomType = roomType;
+            return this;
+        }
+
+        public IcrChartRoom build() {
+            return new IcrChartRoom(roomId, roomName, createUserId, roomType);
+        }
     }
 }

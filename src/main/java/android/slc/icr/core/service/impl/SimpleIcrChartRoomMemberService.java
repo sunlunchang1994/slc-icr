@@ -17,6 +17,9 @@ import java.util.Map;
  * @date 2022/05/10 上午 11:52
  */
 public class SimpleIcrChartRoomMemberService implements IcrChartRoomMemberService {
+    /**
+     * 用户集合，使用map的形式呈现，key为成员的id，value为成员的用户信息和状态，通过map获取方便
+     */
     private final Map<String, IcrUserInfo> userInfoMap = new HashMap<>();
 
     @Override

@@ -46,7 +46,7 @@ public class LiveChartRoomManager extends AbsChartRoomManager<LiveChartRoomStudi
                 LiveChartRoomStudio actorChartRoomStudio = chartRoomByRoomIdMap.get(roomId);
                 if (actorChartRoomStudio == null) {
                     IcrMessageUtils.sendChartRoomIllicit(getIcrMessageRemoteService(), action,
-                            IcrMessageUtils.STR_DOES_NOT_EXIST, createMustInfo(getRoomMsgType(), sendId, null));
+                            IcrMessageUtils.STR_DOES_NOT_EXIST, createMustInfo(getRoomMsgType(), sendId, IcrChartRoom.builder().setRoomId(roomId).build()));
                     break;
                 }
                 actorChartRoomStudio.onOperateEvent(message);

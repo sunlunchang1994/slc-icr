@@ -6,7 +6,7 @@
 
     <groupId>android.slc</groupId>
     <artifactId>icr</artifactId>
-    <version>1.1</version>
+    <version>1.2</version>
 
     <description>
         这是我之前写的一个聊天室模块，此模块只具有单纯的聊天室功能，不具备消息发送接收等能力，具体的消息接收与发送须实现模块中相应的服务。

@@ -16,6 +16,7 @@ import io.reactivex.rxjava3.core.ObservableEmitter;
 import io.reactivex.rxjava3.core.ObservableOnSubscribe;
 import io.reactivex.rxjava3.core.Scheduler;
 import io.reactivex.rxjava3.schedulers.Schedulers;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -82,7 +83,14 @@ public abstract class AbsChartRoomManager<R extends AbsChartRoomStudio> implemen
         if (!IcrMessageUtils.checkIcrMessage(message)) {
             //消息检查不通过 直接通知用户
             if (StrUtil.isNotEmpty(sendId)) {
-                IcrMessageUtils.sendActionMissingParam(icrMessageRemoteService, action, createMustInfo(sendId, sendId, null));
+                //此处可能存在roomId为空
+                String roomIdTemp = null;
+                if (StringUtils.isEmpty(roomId)) {
+                    roomIdTemp = getRoomMsgType();
+                } else {
+                    roomIdTemp = roomId;
+                }
+                IcrMessageUtils.sendActionMissingParam(icrMessageRemoteService, action, createMustInfo(roomIdTemp, sendId, IcrChartRoom.builder().setRoomId(roomIdTemp).build()));
             }
             return;
         }
@@ -109,7 +117,7 @@ public abstract class AbsChartRoomManager<R extends AbsChartRoomStudio> implemen
             if (icrChartRoom == null || !icrChartRoom.selfTest()) {
                 //创建房间缺少参数
                 IcrMessageUtils.sendActionMissingParam(getIcrMessageRemoteService(), action,
-                        createMustInfo(icrChartRoom != null ? icrChartRoom.getRoomId() : getRoomMsgType(), sendId, icrChartRoom));
+                        createMustInfo(roomId, sendId, icrChartRoom));
                 return;
             }
             //创建聊天室 通知创建成功
@@ -120,7 +128,7 @@ public abstract class AbsChartRoomManager<R extends AbsChartRoomStudio> implemen
         if (chartRoomStudio == null) {
             //当操作聊天室但聊天室不存在时，则直接通知用户
             IcrMessageUtils.sendChartRoomIllicit(getIcrMessageRemoteService(), action,
-                    IcrMessageUtils.STR_DOES_NOT_EXIST, createMustInfo(getRoomMsgType(), sendId, null));
+                    IcrMessageUtils.STR_DOES_NOT_EXIST, createMustInfo(roomId, sendId, IcrChartRoom.builder().setRoomId(roomId).build()));
             return;
         }
         switch (action) {
@@ -129,7 +137,7 @@ public abstract class AbsChartRoomManager<R extends AbsChartRoomStudio> implemen
                 //缺少权限
                 if (!Objects.equals(chartRoomStudio.getIcrChartRoom().getCreateUserId(), sendId)) {
                     IcrMessageUtils.sendChartRoomPermissionDenied(getIcrMessageRemoteService(), action,
-                            createMustInfo(chartRoomStudio.getIcrChartRoomId(), sendId, null));
+                            createMustInfo(chartRoomStudio.getIcrChartRoomId(), sendId, IcrChartRoom.builder().setRoomId(chartRoomStudio.getIcrChartRoomId()).build()));
                     break;
                 }
                 //销毁完成，移除所有消息
